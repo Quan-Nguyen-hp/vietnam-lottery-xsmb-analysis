@@ -3,9 +3,9 @@
 - **Trạng thái**: **PENDING**
 - **Holdout bắt đầu**: 2026-07-21
 - **Yêu cầu tối thiểu**: 180 ngày
-- **Dữ liệu hiện có**: 140 ngày (2026-07-21 → 2026-12-07)
-- **Prediction log trong holdout**: 139 bản ghi
-- **Bản ghi đã có actual result**: 77
+- **Dữ liệu hiện có**: 141 ngày (2026-07-21 → 2026-12-08)
+- **Prediction log trong holdout**: 140 bản ghi
+- **Bản ghi đã có actual result**: 78
 
 > Có bản ghi log trước ngày bắt đầu holdout; các bản ghi này bị loại khỏi đánh giá.
 
