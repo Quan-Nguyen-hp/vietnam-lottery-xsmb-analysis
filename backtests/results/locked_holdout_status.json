@@ -1,9 +1,9 @@
 {
   "start_date": "2026-07-21",
   "minimum_days": 180,
-  "available_days": 144,
+  "available_days": 145,
   "available_start": "2026-07-21",
-  "available_end": "2026-12-11",
+  "available_end": "2026-12-12",
   "ready": false,
   "pre_holdout_log_entries": [
     0,
@@ -15,7 +15,7 @@
     6,
     7
   ],
-  "holdout_log_entries": 143,
-  "completed_holdout_log_entries": 81,
+  "holdout_log_entries": 144,
+  "completed_holdout_log_entries": 82,
   "policy_mode": "paper_trade"
 }
