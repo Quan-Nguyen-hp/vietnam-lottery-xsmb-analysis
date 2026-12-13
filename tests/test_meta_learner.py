@@ -129,7 +129,7 @@ day_decision = decision_engine.decide(
 print(f"\nQuyết định từ Decision Engine (Layer 6):")
 print(f"Số lượng cược đề xuất: {len(day_decision.bets)}")
 for d in day_decision.bets:
-    print(f"  Số {d.number:02d} | Xác suất: {d.probability:.4f} | Confidence: {d.confidence:.4f} | Vốn Kelly: {d.capital_pct:.2f}% | Action: {d.action}")
+    print(f"  Số {d.number:02d} | Xác suất: {d.probability:.4f} | Confidence: {d.confidence:.4f} | Vốn Kelly: {d.allocation:.2%} | Action: {d.decision}")
 
 # Clean up
 if Path(model_file).exists():

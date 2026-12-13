@@ -435,9 +435,20 @@ def run_shared_prediction_pipeline(
     return decision_dict
 
 
+def coverage_numbers(ensemble_proba: list[float]) -> list[int]:
+    """Smallest K with 1 - (1 - K/100)**27 >= 80% under independent uniform draws."""
+    scores = np.asarray(ensemble_proba, dtype=float)
+    if scores.shape != (100,) or not np.isfinite(scores).all():
+        raise ValueError("Expected 100 finite ensemble scores")
+    return np.argsort(-scores, kind="stable")[:6].tolist()
+
+
 def run_predict(target_date: date, top_k: int = 2) -> dict:
-    """Compatibility wrapper cho CLI production."""
-    return run_shared_prediction_pipeline(target_date, top_k=top_k)
+    """Add a fixed-size paper forecast without changing the locked decision policy."""
+    entry = run_shared_prediction_pipeline(target_date, top_k=top_k)
+    numbers = coverage_numbers(entry["ensemble_proba"])
+    entry["draw_coverage"] = {"numbers": numbers, "cost_k": len(numbers) * COST_PER_BET}
+    return entry
 
 
 def print_prediction(entry: dict) -> None:
@@ -458,6 +469,11 @@ def print_prediction(entry: dict) -> None:
     print()
     print("╔══════════════════════════════════════════════════════╗")
     print(f"║  🎯  DỰ ĐOÁN XSMB — {meta['date']}                    ║")
+    if coverage := entry.get("draw_coverage"):
+        numbers = "  ".join(f"{n:02d}" for n in coverage["numbers"])
+        print(f"║  Top-6 mỗi kỳ (mô phỏng)  {numbers}")
+        print(f"║  Chi phí giả lập {coverage['cost_k']:g} nghìn đồng · Cần 2 nháy để có lãi")
+        print("║  Kết quả bộ lọc được theo dõi riêng bên dưới")
     print("╠══════════════════════════════════════════════════════╣")
     print(f"║  Mã Dự án : XPIS v1.2 APPROVED                       ║")
     print(f"║  Run ID   : {meta['run_id']:<41}║")
@@ -538,7 +554,7 @@ def print_prediction(entry: dict) -> None:
 def main():
     parser = argparse.ArgumentParser(description="Dự đoán XSMB hằng ngày XPIS v1.2 APPROVED")
     parser.add_argument("--date", type=str, default=None, help="Ngày dự đoán (YYYY-MM-DD), mặc định là hôm nay")
-    parser.add_argument("--top-k", type=int, default=2, help="Số lượng số tối đa chọn (mặc định 2)")
+    parser.add_argument("--top-k", type=int, default=2, help="Giới hạn của bộ lọc (mặc định 2), độc lập với Top-6 mô phỏng")
     parser.add_argument("--dry-run", action="store_true", help="Chỉ in, không lưu log")
     parser.add_argument("--no-fetch", action="store_true", help="Bỏ qua bước fetch dữ liệu mới")
     args = parser.parse_args()

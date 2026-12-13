@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hệ Thống Dự Báo Định Lượng XSMB (XPIS Dashboard)</title>
+  <title>XPIS · XSMB Top-6</title>
   <meta name="description" content="Hệ thống dự đoán thích ứng XSMB tự động cập nhật kết quả và tối ưu hóa trọng số.">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -356,6 +356,22 @@
       align-items: center;
       gap: 0.75rem;
     }
+    .container, .main-grid, .main-grid > *, .card-main { min-width: 0; }
+    .container { grid-template-columns: minmax(0, 1fr); }
+    .main-grid { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 900px) {
+      .main-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    }
+    header, .card-title { flex-wrap: wrap; gap: 0.6rem; }
+    .numbers-container { display: grid; grid-template-columns: repeat(6, auto); }
+    .muted { color: var(--text-muted); font-size: .9rem; }
+    @media (max-width: 640px) {
+      body { padding: .75rem; }
+      .card-main, .card-stat, .pred-box, header { padding: 1rem; }
+      .numbers-container { grid-template-columns: repeat(3, auto); }
+      .grid-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-value { font-size: 1.15rem; overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
@@ -363,92 +379,19 @@
     <!-- Header -->
     <header>
       <div>
-        <h1>Hệ Thống Dự Báo Định Lượng XSMB (XPIS Dashboard)</h1>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem;">Hệ thống đồng thuận Tổ Hợp Đa Mô Hình — tự động cập nhật & tối ưu hóa hàng ngày</p>
+        <h1>XPIS · XSMB Top-6</h1>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.2rem;">Mỗi kỳ chọn 6 số có điểm cao nhất · Theo dõi từ 14/12/2026</p>
       </div>
       <div class="status-badge" style="background: rgba(245, 158, 11, 0.1); border-color: rgba(245, 158, 11, 0.3); color: var(--accent);">
         <div class="status-dot" style="background-color: var(--accent);"></div>
-        <span>Chế độ: PAPER-TRADE (Mô phỏng kiểm định)</span>
+        <span>Paper trade · Mô phỏng</span>
       </div>
     </header>
 
-    <!-- Paper-Trade Primary Stats -->
-    <div style="font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
-      <span>🧪 HIỆU QUẢ CHIẾN LƯỢC PAPER-TRADE XPIS v1.2 (CHÍNH THỨC)</span>
-    </div>
-    <div class="grid-stats">
-      <div class="card-stat" style="border-color: rgba(245, 158, 11, 0.25); background: rgba(245, 158, 11, 0.03);">
-        <div class="stat-label">Lợi nhuận Paper-Trade Giả lập</div>
-        <div class="stat-value" id="val-shadow-pnl">0đ</div>
-        <div class="stat-change" id="val-shadow-pnl-sub">Theo dõi trên giấy</div>
-      </div>
-      <div class="card-stat" style="border-color: rgba(245, 158, 11, 0.25); background: rgba(245, 158, 11, 0.03);">
-        <div class="stat-label">ROI Paper-Trade Giả lập</div>
-        <div class="stat-value" id="val-shadow-roi">0.00%</div>
-        <div class="stat-change" style="color: var(--text-muted);">Tính trên chi phí cược giả lập</div>
-      </div>
-      <div class="card-stat" style="border-color: rgba(245, 158, 11, 0.25); background: rgba(245, 158, 11, 0.03);">
-        <div class="stat-label">Tỉ lệ Thắng lệnh cược</div>
-        <div class="stat-value" id="val-shadow-winrate">0%</div>
-        <div class="stat-change" id="val-shadow-win-count">0/0 ngày trúng nháy</div>
-      </div>
-      <div class="card-stat" style="border-color: rgba(245, 158, 11, 0.25); background: rgba(245, 158, 11, 0.03);">
-        <div class="stat-label">Chuỗi Thắng/Thua Paper-Trade</div>
-        <div class="stat-value" id="val-shadow-streak">—</div>
-        <div class="stat-change" id="val-shadow-streak-label">Chuỗi giả lập</div>
-      </div>
-    </div>
-
-    <!-- Real Capital Locked Stats -->
-    <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-muted); margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-      <span>🛡️ TÀI KHOẢN TIỀN THẬT (ĐANG KHÓA AN TOÀN BỞI EDGE GATE)</span>
-    </div>
-    <div class="grid-stats">
-      <div class="card-stat">
-        <div class="stat-label">Tổng lợi nhuận tiền thật</div>
-        <div class="stat-value" id="val-total-pnl">0đ</div>
-        <div class="stat-change" id="val-pnl-color">Mức lời/lỗ cộng dồn</div>
-      </div>
-      <div class="card-stat">
-        <div class="stat-label">Tỉ lệ ROI tiền thật</div>
-        <div class="stat-value" id="val-roi">0.00%</div>
-        <div class="stat-change" style="color: var(--text-muted);">Chưa phát sinh vốn thật</div>
-      </div>
-      <div class="card-stat">
-        <div class="stat-label">Tỉ lệ Thắng tiền thật</div>
-        <div class="stat-value" id="val-winrate">0%</div>
-        <div class="stat-change" id="val-win-count">0 ngày vào cược tiền thật</div>
-      </div>
-      <div class="card-stat">
-        <div class="stat-label">Trạng thái Edge Gate</div>
-        <div class="stat-value" id="val-streak" style="font-size: 1.3rem; color: var(--accent);">🔒 KHÓA</div>
-        <div class="stat-change" id="val-streak-label">Bảo toàn vốn tuyệt đối</div>
-      </div>
-    </div>
-
-    <!-- Locked holdout status -->
-    <div class="card-main" style="margin-top: 1.5rem;">
-      <div class="card-title">
-        <span>🔒 Trạng thái holdout</span>
-        <span id="holdout-status-badge" class="status-badge" style="font-size: 0.75rem; padding: 0.35rem 0.7rem;">Đang tải...</span>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem; color: var(--text-muted); font-size: 0.9rem;">
-        <div>Holdout bắt đầu: <strong id="holdout-start" style="color: var(--text-main);">—</strong></div>
-        <div>Yêu cầu: <strong id="holdout-required" style="color: var(--text-main);">—</strong></div>
-        <div>Dữ liệu hợp lệ hiện có: <strong id="holdout-days" style="color: var(--text-main);">—</strong></div>
-        <div>Prediction log hợp lệ: <strong id="holdout-logs" style="color: var(--text-main);">—</strong></div>
-      </div>
-      <div id="holdout-warning" style="margin-top: 0.8rem; color: var(--accent); font-size: 0.82rem;"></div>
-    </div>
-
-    <!-- Main Content Layout -->
-    <div class="main-grid">
-      <!-- Left side: Today's Prediction & History chart -->
-      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
         <!-- Today's prediction card -->
         <div class="card-main">
           <div class="card-title">
-            <span>🎯 Dự đoán gần nhất</span>
+            <span>Dự đoán Top-6 gần nhất</span>
             <span style="font-size: 0.85rem; color: var(--text-muted);" id="val-predicted-at">N/A</span>
           </div>
 
@@ -461,46 +404,66 @@
             <div class="pred-detail" id="val-pred-status">
               Đang tải dữ liệu dự đoán từ GitHub...
             </div>
-            <div id="val-raw-candidates" style="margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px dashed var(--border-color); width: 100%; display: none;">
-              <div id="val-raw-title" style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.8rem;">
-                🔮 CÁC SỐ XÁC SUẤT THÔ CAO NHẤT (BỊ CHẶN BỞI BỘ LỌC)
-              </div>
-              <div class="numbers-container" id="val-raw-numbers" style="gap: 1.5rem; margin-bottom: 0.8rem; justify-content: center; flex-wrap: wrap;">
-                <!-- Raw numbers balls -->
-              </div>
-              <div style="font-size: 0.85rem; color: var(--danger); font-weight: 500; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.2); padding: 0.8rem; border-radius: 12px; line-height: 1.4;">
-                ⚠️ CẢNH BÁO: Hệ thống đang ở chế độ paper-trade và Edge Gate chưa chứng minh được lợi thế thống kê. Các số chỉ phục vụ kiểm chứng học thuật, <strong>KHÔNG PHẢI KHUYẾN NGHỊ ĐẶT TIỀN THẬT</strong>.
-              </div>
-            </div>
+            <p class="muted" style="margin-top:.75rem">162.000 đ mỗi kỳ · 1 nháy lỗ 63.000 đ · 2 nháy lãi 36.000 đ</p>
           </div>
         </div>
+    <!-- Paper-Trade Primary Stats -->
+    <div style="font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+      <span>HIỆU QUẢ PAPER TRADE · TOP-6</span>
+    </div>
+    <div class="grid-stats">
+      <div class="card-stat" style="border-color: rgba(245, 158, 11, 0.25); background: rgba(245, 158, 11, 0.03);">
+        <div class="stat-label">Lãi/lỗ cộng dồn</div>
+        <div class="stat-value" id="val-shadow-pnl">—</div>
+        <div class="stat-change" id="val-shadow-pnl-sub">Chờ kỳ đầu tiên</div>
+      </div>
+      <div class="card-stat" style="border-color: rgba(245, 158, 11, 0.25); background: rgba(245, 158, 11, 0.03);">
+        <div class="stat-label">ROI mô phỏng</div>
+        <div class="stat-value" id="val-shadow-roi">—</div>
+        <div class="stat-change" style="color: var(--text-muted);">Tính trên tổng chi phí</div>
+      </div>
+      <div class="card-stat" style="border-color: rgba(245, 158, 11, 0.25); background: rgba(245, 158, 11, 0.03);">
+        <div class="stat-label">Kỳ trúng ít nhất 1 số</div>
+        <div class="stat-value" id="val-shadow-winrate">—</div>
+        <div class="stat-change" id="val-shadow-win-count">Chưa có kết quả</div>
+      </div>
+      <div class="card-stat" style="border-color: rgba(245, 158, 11, 0.25); background: rgba(245, 158, 11, 0.03);">
+        <div class="stat-label">Kỳ có lãi</div>
+        <div class="stat-value" id="val-shadow-streak">—</div>
+        <div class="stat-change" id="val-shadow-streak-label">Từ 2 nháy mỗi kỳ</div>
+      </div>
+    </div>
 
+    <!-- Main Content Layout -->
+    <div class="main-grid">
+      <!-- Left side: Today's Prediction & History chart -->
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
         <!-- Profit/loss trend chart -->
         <div class="card-main">
-          <div class="card-title">📈 Lịch sử lợi nhuận cộng dồn</div>
-          <div class="chart-container">
+          <div class="card-title">Lãi/lỗ cộng dồn · Top-6</div>
+          <p id="chart-empty" class="muted">Biểu đồ sẽ xuất hiện khi có kết quả Top-6 đầu tiên.</p>
+          <div class="chart-container" id="chart-panel" style="display:none">
             <canvas id="pnlChart"></canvas>
           </div>
         </div>
 
         <!-- History log table -->
         <div class="card-main">
-          <div class="card-title">🗂️ Lịch sử dự đoán (Gần đây nhất)</div>
+          <div class="card-title">Lịch sử Top-6 · 15 kỳ gần nhất</div>
           <div class="table-container">
             <table>
               <thead>
                 <tr>
                   <th>Ngày</th>
-                  <th>Cược Thật (BET)</th>
-                  <th>Khuyến nghị XPIS (Paper-Trade)</th>
-                  <th>Trúng Paper-Trade</th>
-                  <th>Kết quả XSMB</th>
-                  <th>PnL Paper-Trade</th>
+                  <th>6 số đã lưu</th>
+                  <th>Nháy</th>
+                  <th>Số trúng</th>
+                  <th>Lãi/lỗ</th>
                 </tr>
               </thead>
               <tbody id="val-history-rows">
                 <tr>
-                  <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">Đang tải lịch sử...</td>
+                  <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">Chưa có kỳ Top-6 đã chấm.</td>
                 </tr>
               </tbody>
             </table>
@@ -510,15 +473,6 @@
 
       <!-- Right side: Weights & dynamic config -->
       <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-        <!-- Adaptive Weights -->
-        <div class="card-main">
-          <div class="card-title">⚖️ Bộ lọc Ma trận Quyết định</div>
-          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Ngưỡng lọc đặc trưng tối ưu được tự động tìm kiếm và cập nhật từ backtest lịch sử 365 ngày.</p>
-          <div id="val-weights-list">
-            <!-- JS-populated rules -->
-          </div>
-        </div>
-
         <!-- Usage card -->
         <div class="card-main">
           <div class="card-title">💡 Thông tin chiến lược</div>
@@ -532,19 +486,71 @@
               <strong style="color: var(--text-main);">99,000đ / nháy</strong>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span>Số lượng số tối ưu (top_k):</span>
-                <strong id="val-top-k" style="color: var(--text-main);">— số / ngày</strong>
+              <span>Số lượng mỗi kỳ</span>
+                <strong id="val-top-k" style="color: var(--text-main);">6 số</strong>
             </div>
             <div style="display: flex; justify-content: space-between;">
-              <span>Tần suất điều chỉnh:</span>
-              <strong style="color: var(--text-main);">Mỗi 7 ngày (Weekly)</strong>
+              <span>Chi phí mỗi kỳ</span>
+              <strong style="color: var(--text-main);">162.000 đ</strong>
             </div>
             <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 0.2rem 0;">
-            <p>Hệ thống tự động chấm điểm và xây dựng ma trận đặc trưng cho từng số loto (trễ khan, phân phối Poisson, chuyển trạng thái Markov, lô rơi, lô lộn...). Chỉ các số vượt qua bộ lọc tối ưu mới được chọn.</p>
+            <p>Chọn 6 số đứng đầu bảng điểm mỗi kỳ, kể cả khi bộ lọc Top-2 bỏ qua. Số xuất hiện nhiều lần được tính đủ số nháy.</p>
+            <p>Chỉ tính các dự báo Top-6 đã lưu trước khi quay. Mỗi kỳ trúng ít nhất một số được tính một lần. Lãi/lỗ tính theo toàn bộ số nháy.</p>
           </div>
         </div>
+        <!-- Adaptive Weights -->
+        <div class="card-main">
+          <div class="card-title">Bộ lọc cũ · Tham khảo</div>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Các ngưỡng này không áp dụng cho danh sách Top-6.</p>
+          <div id="val-weights-list">
+            <!-- JS-populated rules -->
+          </div>
+        </div>
+
       </div>
     </div>
+    <!-- Real Capital Locked Stats -->
+    <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-muted); margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+      <span>🛡️ TIỀN THẬT ĐANG KHÓA · TỪ KHI THEO DÕI TOP-6</span>
+    </div>
+    <div class="grid-stats">
+      <div class="card-stat">
+        <div class="stat-label">Lãi/lỗ tiền thật</div>
+        <div class="stat-value" id="val-total-pnl">0đ</div>
+        <div class="stat-change" id="val-pnl-color">Từ khi theo dõi Top-6</div>
+      </div>
+      <div class="card-stat">
+        <div class="stat-label">Tỉ lệ ROI tiền thật</div>
+        <div class="stat-value" id="val-roi">0.00%</div>
+        <div class="stat-change" style="color: var(--text-muted);">Chưa phát sinh vốn thật</div>
+      </div>
+      <div class="card-stat">
+        <div class="stat-label">Tỷ lệ trúng tiền thật</div>
+        <div class="stat-value" id="val-winrate">0%</div>
+        <div class="stat-change" id="val-win-count">0 ngày vào cược tiền thật</div>
+      </div>
+      <div class="card-stat">
+        <div class="stat-label">Trạng thái Edge Gate</div>
+        <div class="stat-value" id="val-streak" style="font-size: 1.3rem; color: var(--accent);">🔒 KHÓA</div>
+        <div class="stat-change" id="val-streak-label">Chế độ mô phỏng</div>
+      </div>
+    </div>
+
+    <!-- Locked holdout status -->
+    <div class="card-main" style="margin-top: 1.5rem;">
+      <div class="card-title">
+        <span>🔒 Kiểm định Top-2 riêng</span>
+        <span id="holdout-status-badge" class="status-badge" style="font-size: 0.75rem; padding: 0.35rem 0.7rem;">Đang tải...</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem; color: var(--text-muted); font-size: 0.9rem;">
+        <div>Holdout bắt đầu: <strong id="holdout-start" style="color: var(--text-main);">—</strong></div>
+        <div>Yêu cầu: <strong id="holdout-required" style="color: var(--text-main);">—</strong></div>
+        <div>Dữ liệu hợp lệ hiện có: <strong id="holdout-days" style="color: var(--text-main);">—</strong></div>
+        <div>Prediction log hợp lệ: <strong id="holdout-logs" style="color: var(--text-main);">—</strong></div>
+      </div>
+      <div id="holdout-warning" style="margin-top: 0.8rem; color: var(--accent); font-size: 0.82rem;"></div>
+    </div>
+
   </div>
 
   <script>
@@ -597,7 +603,7 @@
         }
 
         const logs = await logRes.json();
-        const weightsData = weightsRes ? await weightsRes.json() : null;
+        const weightsData = weightsRes?.ok ? await weightsRes.json() : null;
         const holdoutData = holdoutRes && holdoutRes.status === 200
           ? await holdoutRes.json()
           : {
@@ -611,365 +617,119 @@
             };
         const policyData = policyRes && policyRes.status === 200 ? await policyRes.json() : null;
         renderHoldoutStatus(holdoutData);
-        const configuredTopK = policyData && policyData.decision_policy
-          ? policyData.decision_policy.top_k
-          : 2;
-        document.getElementById('val-top-k').textContent =
-          `${configuredTopK === null ? '—' : configuredTopK} số / ngày`;
+        document.getElementById('val-top-k').textContent = '6 số';
+        if (policyData?.decision_policy?.top_k) {
+          document.getElementById('holdout-warning').textContent +=
+            ' Bộ lọc giới hạn ' + policyData.decision_policy.top_k + ' số, chấm riêng với Top-6.';
+        }
 
         if (logs.length === 0) {
           document.getElementById('val-pred-status').innerText = 'Chưa có lượt dự đoán nào được lưu trữ.';
           return;
         }
 
-        // --- 1. Tách entries có kết quả và chưa có kết quả ---
-        // Chỉ entry có mảng actual_results mới là ngày đã chấm kết quả.
-        // Log v1.2 đang chờ kết quả thường không có field này hoặc có null.
-        const completed = logs.filter(e => Array.isArray(e.actual_results));
-
-        // Hiển thị dự đoán mới nhất (dù là pending hay completed)
-        const latest = logs[logs.length - 1];
-        const isV12 = latest.pipeline_metadata !== undefined;
-
-        const targetDate = isV12 ? latest.pipeline_metadata.date : latest.date;
-        const predTime = isV12 ? (latest.pipeline_metadata.predicted_at || latest.predicted_at) : latest.predicted_at;
-
-        document.getElementById('val-pred-date').innerText = 'Kỳ dự đoán: ' + targetDate;
-        if (predTime) {
-          document.getElementById('val-predicted-at').innerText = 'Tính toán lúc: ' + new Date(predTime).toLocaleString('vi-VN');
+        const latest = logs.at(-1);
+        const current = latest.draw_coverage;
+        const completed = logs.filter(e => Array.isArray(e.actual_results) && e.draw_coverage?.evaluation);
+        const formatMoney = k => (k * 1000).toLocaleString('vi-VN') + ' đ';
+        const formatNumber = n => String(n).padStart(2, '0');
+        const setText = (id, value) => { document.getElementById(id).textContent = value; };
+        const dateOf = e => e.pipeline_metadata?.date || e.date;
+        const outcome = evaluation => evaluation.count_hits + ' nháy · ' +
+          (evaluation.pnl_k >= 0 ? 'Lãi ' : 'Lỗ ') + formatMoney(Math.abs(evaluation.pnl_k));
+        const numbers = document.getElementById('val-numbers');
+        numbers.replaceChildren();
+        setText('val-pred-date', 'Kỳ dự đoán ' + dateOf(latest).split('-').reverse().join('/'));
+        const time = latest.pipeline_metadata?.predicted_at || latest.predicted_at;
+        setText('val-predicted-at', time ? new Date(time).toLocaleString('vi-VN', {timeZone: 'Asia/Ho_Chi_Minh'}) : '');
+        for (const n of current?.numbers || []) {
+          const ball = document.createElement('span');
+          ball.className = 'number-ball';
+          ball.textContent = formatNumber(n);
+          numbers.appendChild(ball);
+        }
+        const status = document.getElementById('val-pred-status');
+        if (!current) {
+          status.textContent = 'Kỳ này chưa có danh sách Top-6 được lưu.';
+        } else if (current.evaluation) {
+          status.textContent = outcome(current.evaluation);
+          status.style.color = current.evaluation.pnl_k >= 0 ? 'var(--success)' : 'var(--danger)';
         } else {
-          document.getElementById('val-predicted-at').innerText = '';
-        }
-
-        const numContainer = document.getElementById('val-numbers');
-        numContainer.innerHTML = '';
-
-        let picks = [];
-        if (isV12 && latest.bets) {
-          picks = latest.bets.map(b => b.number);
-        } else if (latest.ensemble_picks) {
-          picks = latest.ensemble_picks;
-        }
-
-        if (picks.length === 0) {
-          numContainer.innerHTML = '<span style="color: var(--accent); font-weight: 700; font-size: 1.1rem;">🚨 SKIP — KHÔNG CÓ SỐ NÀO ĐƯỢC KHUYẾN NGHỊ</span>';
-        } else {
-          picks.forEach(num => {
-            const ball = document.createElement('span');
-            ball.className = 'number-ball';
-            ball.innerText = String(num).padStart(2, '0');
-            numContainer.appendChild(ball);
-          });
-        }
-
-        // Trạng thái dự đoán mới nhất
-        const statusEl = document.getElementById('val-pred-status');
-        if (!Array.isArray(latest.actual_results)) {
-          let recentHighlightHtml = '';
-          if (completed.length > 0) {
-            const lastDone = completed[completed.length - 1];
-            const lastDate = lastDone.pipeline_metadata ? lastDone.pipeline_metadata.date : lastDone.date;
-            const lastHits = lastDone.ensemble_hits || 0;
-            const lastPnl = lastDone.pnl_k || 0;
-            if (lastHits > 0) {
-              recentHighlightHtml = `<div style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--success); font-weight: 600;">✨ Kỳ vừa quay (${lastDate}): Đã trúng ${lastHits} nháy (+${(lastPnl * 1000).toLocaleString('vi-VN')}đ)</div>`;
-            }
+          status.textContent = 'Đang chờ kết quả';
+          if (completed.length) {
+            const last = completed.at(-1);
+            status.textContent += ' · Kỳ ' + dateOf(last) + ' · ' + outcome(last.draw_coverage.evaluation);
           }
-          statusEl.innerHTML = `<span class="pnl-badge badge-gray">⏳ Đang chờ kết quả mở thưởng (lúc 18:15)</span>` + recentHighlightHtml;
-        } else {
-          const hits = latest.ensemble_hits || 0;
-          const pnl = latest.pnl_k || 0;
-          if (picks.length === 0) {
-            statusEl.innerHTML = `<span class="pnl-badge badge-gray">🛡️ Đã SKIP an toàn (Lãi/Lỗ: 0đ)</span>`;
-          } else if (hits > 0) {
-            statusEl.innerHTML = `<span class="pnl-badge pnl-plus">🎉 Trúng ${hits} nháy! Lãi ${pnl * 1000}đ</span>`;
+        }
+
+        if (completed.length) {
+          const labels = [], paper = [], benchmark = [], real = [];
+          let cost = 0, net = 0, hits = 0, profitable = 0, streak = 0;
+          let benchNet = 0, realNet = 0, realCost = 0, realDays = 0, realWins = 0;
+          for (const e of completed) {
+            const {cost_k, evaluation} = e.draw_coverage;
+            cost += cost_k;
+            net += evaluation.pnl_k;
+            hits += Number(evaluation.any_hit);
+            profitable += Number(evaluation.pnl_k > 0);
+            streak = evaluation.any_hit ? Math.max(streak, 0) + 1 : Math.min(streak, 0) - 1;
+            labels.push(dateOf(e));
+            paper.push(net * 1000);
+
+            // Compare the same dates with the first two saved ranks.
+            const countHits = picks => e.actual_results.filter(n => picks.includes(n)).length;
+            benchNet += countHits(e.draw_coverage.numbers.slice(0, 2)) * PAYOUT_PER_HIT - 2 * COST_PER_BET;
+            benchmark.push(benchNet * 1000);
+            const bets = (e.bets || []).filter(b => b.decision === 'BET').map(b => b.number);
+            if (bets.length) {
+              const count = countHits(bets);
+              realCost += bets.length * COST_PER_BET;
+              realNet += count * PAYOUT_PER_HIT - bets.length * COST_PER_BET;
+              realDays++;
+              realWins += Number(count > 0);
+            }
+            real.push(realNet * 1000);
+          }
+          const rate = n => (100 * n / completed.length).toFixed(1) + '%';
+          setText('val-shadow-pnl', formatMoney(net));
+          setText('val-shadow-pnl-sub', 'Tổng chi phí ' + formatMoney(cost));
+          setText('val-shadow-roi', (100 * net / cost).toFixed(2) + '%');
+          for (const key of ['val-shadow-pnl', 'val-shadow-roi']) {
+            document.getElementById(key).style.color = net >= 0 ? 'var(--success)' : 'var(--danger)';
+          }
+          setText('val-shadow-winrate', rate(hits));
+          setText('val-shadow-win-count', hits + '/' + completed.length + ' kỳ · ' +
+            Math.abs(streak) + ' kỳ ' + (streak > 0 ? 'trúng' : 'trượt') + ' liên tiếp');
+          setText('val-shadow-streak', rate(profitable));
+          setText('val-shadow-streak-label', profitable + '/' + completed.length + ' kỳ có lãi');
+          if (realDays) {
+            setText('val-total-pnl', formatMoney(realNet));
+            setText('val-roi', (100 * realNet / realCost).toFixed(2) + '%');
+            setText('val-winrate', (100 * realWins / realDays).toFixed(1) + '%');
+            setText('val-win-count', realDays + ' kỳ có giao dịch');
+          }
+
+          const body = document.getElementById('val-history-rows');
+          body.replaceChildren();
+          for (const e of completed.slice(-15).reverse()) {
+            const {numbers, evaluation} = e.draw_coverage;
+            const winners = numbers.filter(n => e.actual_results.includes(n));
+            const row = body.insertRow();
+            row.insertCell().textContent = dateOf(e);
+            row.insertCell().textContent = numbers.map(formatNumber).join(' ');
+            row.insertCell().textContent = evaluation.count_hits;
+            row.insertCell().textContent = winners.map(formatNumber).join(' ') || '—';
+            const pnl = row.insertCell();
+            pnl.textContent = formatMoney(evaluation.pnl_k);
+            pnl.style.color = evaluation.pnl_k >= 0 ? 'var(--success)' : 'var(--danger)';
+          }
+          if (typeof Chart !== 'undefined') {
+            document.getElementById('chart-empty').hidden = true;
+            document.getElementById('chart-panel').style.display = 'block';
+            renderChart(labels, paper, benchmark, real);
           } else {
-            statusEl.innerHTML = `<span class="pnl-badge pnl-minus">😔 Trượt! Lỗ ${Math.abs(pnl) * 1000}đ</span>`;
+            setText('chart-empty', 'Chưa tải được biểu đồ. Xem kết quả từng kỳ bên dưới.');
           }
-        }
-
-        // --- 1.2 Hiển thị các số chưa qua bộ lọc rủi ro ---
-        const rawContainer = document.getElementById('val-raw-candidates');
-        const rawNumContainer = document.getElementById('val-raw-numbers');
-        const rawTitleEl = document.getElementById('val-raw-title');
-
-        if (latest.ensemble_proba && picks.length > 0) {
-          const rawCandidates = picks.map(number => ({
-            number,
-            proba: latest.ensemble_proba[number]
-          }));
-
-          rawNumContainer.innerHTML = '';
-          rawCandidates.forEach(cand => {
-            const ballWrapper = document.createElement('div');
-            ballWrapper.style.display = 'flex';
-            ballWrapper.style.flexDirection = 'column';
-            ballWrapper.style.alignItems = 'center';
-            ballWrapper.style.gap = '0.3rem';
-
-            const ball = document.createElement('span');
-            ball.className = 'number-ball';
-            ball.style.background = 'radial-gradient(circle at 30% 30%, #f87171 0%, #b91c1c 100%)';
-            ball.style.boxShadow = '0 6px 12px rgba(185, 28, 28, 0.2)';
-            ball.innerText = String(cand.number).padStart(2, '0');
-
-            const probText = document.createElement('span');
-            probText.style.fontSize = '0.8rem';
-            probText.style.color = 'var(--text-muted)';
-            probText.style.fontWeight = '600';
-            probText.innerText = (cand.proba * 100).toFixed(2) + '%';
-
-            ballWrapper.appendChild(ball);
-            ballWrapper.appendChild(probText);
-            rawNumContainer.appendChild(ballWrapper);
-          });
-
-          rawContainer.style.display = 'block';
-          rawTitleEl.innerText = '🔮 XÁC SUẤT MÔ HÌNH CỦA CÁC SỐ ĐÃ ĐƯỢC CHỌN';
-        } else {
-          rawContainer.style.display = 'none';
-        }
-
-        // --- 2. Tính toán thống kê song song (Paper-Trade Thực Tế vs Benchmark vs Tiền Thật) ---
-        if (completed.length > 0) {
-          let paperTotalCost = 0;
-          let paperTotalRev = 0;
-          let paperWinDays = 0;
-          let paperBetDays = 0;
-          let paperSkipDays = 0;
-
-          let benchTotalCost = 0;
-          let benchTotalRev = 0;
-          let benchWinDays = 0;
-
-          let realTotalCost = 0;
-          let realTotalRev = 0;
-          let realWinDays = 0;
-
-          const chartLabels = [];
-          const paperChartData = [];
-          const benchChartData = [];
-          const realChartData = [];
-
-          let cumPaperPnl = 0;
-          let cumBenchPnl = 0;
-          let cumRealPnl = 0;
-
-          completed.forEach(e => {
-            const entryV12 = e.pipeline_metadata !== undefined;
-            const dateStr = entryV12 ? e.pipeline_metadata.date : e.date;
-
-            const actual = Array.isArray(e.actual_results) ? e.actual_results : [];
-            const actualCounts = {};
-            for (const num of actual) {
-              actualCounts[num] = (actualCounts[num] || 0) + 1;
-            }
-
-            // 1. Cược Thật (Chỉ những lệnh decision === 'BET')
-            let realPicks = [];
-            if (entryV12 && e.bets) {
-              realPicks = e.bets.filter(b => b.decision === 'BET').map(b => b.number);
-            }
-            const realCost = realPicks.length > 0 ? (e.cost_k || (realPicks.length * COST_PER_BET)) : 0;
-            const realHits = realPicks.reduce((acc, num) => acc + (actualCounts[num] || 0), 0);
-            const realRev = realPicks.length > 0 ? (realHits * PAYOUT_PER_HIT) : 0;
-            realTotalCost += realCost;
-            realTotalRev += realRev;
-            if (realPicks.length > 0 && realHits > 0) realWinDays++;
-            cumRealPnl += (realRev - realCost);
-
-            // 2. Chiến Lược Paper-Trade XPIS (Khuyến nghị thực tế của mô hình: e.bets)
-            let paperPicks = [];
-            if (entryV12 && e.bets) {
-              paperPicks = e.bets.map(b => b.number);
-            } else if (e.ensemble_picks) {
-              paperPicks = e.ensemble_picks;
-            }
-
-            if (paperPicks.length > 0) {
-              paperBetDays++;
-              const pHits = paperPicks.reduce((acc, num) => acc + (actualCounts[num] || 0), 0);
-              const pCost = paperPicks.length * COST_PER_BET;
-              const pRev = pHits * PAYOUT_PER_HIT;
-              const pPnl = pRev - pCost;
-              paperTotalCost += pCost;
-              paperTotalRev += pRev;
-              cumPaperPnl += pPnl;
-              if (pHits > 0) paperWinDays++;
-            } else {
-              paperSkipDays++;
-            }
-
-            // 3. Benchmark Cược Mù (Top 2 thô không qua bộ lọc)
-            let benchPicks = [];
-            if (e.ensemble_proba && Array.isArray(e.ensemble_proba)) {
-              benchPicks = e.ensemble_proba
-                .map((p, idx) => ({ number: idx, proba: p }))
-                .sort((a, b) => b.proba - a.proba)
-                .slice(0, 2)
-                .map(x => x.number);
-            } else if (paperPicks.length > 0) {
-              benchPicks = paperPicks.slice(0, 2);
-            }
-
-            const bHits = benchPicks.reduce((acc, num) => acc + (actualCounts[num] || 0), 0);
-            const bCost = benchPicks.length * COST_PER_BET;
-            const bRev = bHits * PAYOUT_PER_HIT;
-            benchTotalCost += bCost;
-            benchTotalRev += bRev;
-            cumBenchPnl += (bRev - bCost);
-            if (bHits > 0) benchWinDays++;
-
-            chartLabels.push(dateStr ? dateStr.substring(5) : '');
-            paperChartData.push(cumPaperPnl * 1000);
-            benchChartData.push(cumBenchPnl * 1000);
-            realChartData.push(cumRealPnl * 1000);
-          });
-
-          // ── Cập nhật DOM Thống Kê Paper-Trade XPIS ───────────────────────
-          const paperPnl = cumPaperPnl;
-          const paperRoi = paperTotalCost > 0 ? (paperPnl / paperTotalCost) * 100 : 0;
-          const paperWinRate = paperBetDays > 0 ? (paperWinDays / paperBetDays) * 100 : 0;
-
-          const shadowPnlEl = document.getElementById('val-shadow-pnl');
-          shadowPnlEl.innerText = (paperPnl >= 0 ? '+' : '') + (paperPnl * 1000).toLocaleString('vi-VN') + 'đ';
-          shadowPnlEl.style.color = paperPnl >= 0 ? 'var(--success)' : 'var(--danger)';
-
-          const shadowPnlSub = document.getElementById('val-shadow-pnl-sub');
-          shadowPnlSub.innerText = paperPnl >= 0 ? '🟢 Đang có lãi giả lập' : '🔴 Âm vốn giả lập';
-          shadowPnlSub.style.color = paperPnl >= 0 ? 'var(--success)' : 'var(--danger)';
-
-          document.getElementById('val-shadow-roi').innerText = (paperRoi >= 0 ? '+' : '') + paperRoi.toFixed(2) + '%';
-          document.getElementById('val-shadow-roi').style.color = paperRoi >= 0 ? 'var(--success)' : 'var(--danger)';
-
-          document.getElementById('val-shadow-winrate').innerText = paperWinRate.toFixed(0) + '%';
-          document.getElementById('val-shadow-win-count').innerText = `${paperWinDays}/${paperBetDays} ngày cược (${paperSkipDays} ngày SKIP)`;
-
-          // Chuỗi Thắng/Thua Paper-Trade (bỏ qua ngày SKIP)
-          let paperStreak = 0;
-          let paperStreakType = null;
-          for (let i = completed.length - 1; i >= 0; i--) {
-            const e = completed[i];
-            const pPicks = (e.pipeline_metadata !== undefined && e.bets) ? e.bets.map(b => b.number) : (e.ensemble_picks || []);
-            if (pPicks.length === 0) continue; // bỏ qua ngày SKIP
-            let pHits = 0;
-            if (Array.isArray(e.actual_results)) {
-              pHits = pPicks.reduce((acc, num) => acc + e.actual_results.filter(x => x === num).length, 0);
-            }
-            const hit = pHits > 0;
-            if (paperStreakType === null) {
-              paperStreakType = hit ? 'W' : 'L';
-              paperStreak = 1;
-            } else if ((paperStreakType === 'W' && hit) || (paperStreakType === 'L' && !hit)) {
-              paperStreak++;
-            } else {
-              break;
-            }
-          }
-          const shadowStreakValEl = document.getElementById('val-shadow-streak');
-          shadowStreakValEl.innerText = (paperStreakType ? (paperStreak + ' ngày') : '—');
-          shadowStreakValEl.style.color = paperStreakType === 'W' ? 'var(--success)' : 'var(--danger)';
-          document.getElementById('val-shadow-streak-label').innerText = paperStreakType ? ('Chuỗi ' + (paperStreakType === 'W' ? 'thắng' : 'thua') + ' paper-trade') : 'Chưa có chuỗi cược';
-
-          // ── Cập nhật DOM Thống Kê Tiền Thật ─────────────────────────────
-          const totalPnl = cumRealPnl;
-          const realRoi = realTotalCost > 0 ? (totalPnl / realTotalCost) * 100 : 0;
-          const pnlValEl = document.getElementById('val-total-pnl');
-          pnlValEl.innerText = (totalPnl >= 0 ? '+' : '') + (totalPnl * 1000).toLocaleString('vi-VN') + 'đ';
-          pnlValEl.style.color = 'var(--text-muted)';
-          
-          const pnlColorEl = document.getElementById('val-pnl-color');
-          pnlColorEl.innerText = '🔒 Khóa an toàn bởi Edge Gate';
-          pnlColorEl.style.color = 'var(--accent)';
-
-          document.getElementById('val-roi').innerText = realRoi.toFixed(2) + '%';
-          document.getElementById('val-roi').style.color = 'var(--text-muted)';
-
-          document.getElementById('val-winrate').innerText = '0%';
-          document.getElementById('val-win-count').innerText = `${realWinDays} ngày cược tiền thật`;
-
-          const streakValEl = document.getElementById('val-streak');
-          streakValEl.innerText = '🔒 KHÓA';
-          streakValEl.style.color = 'var(--accent)';
-          document.getElementById('val-streak-label').innerText = 'Bảo toàn vốn 100%';
-
-          // --- 3. Vẽ biểu đồ PnL Song Song (Paper-Trade vs Benchmark vs Tiền Thật) ---
-          try {
-            renderChart(chartLabels, paperChartData, benchChartData, realChartData);
-          } catch (chartErr) {
-            console.error('Lỗi khi vẽ biểu đồ:', chartErr);
-          }
-
-          // --- 4. Tạo bảng lịch sử (tối đa 15 dòng gần nhất) ---
-          const historyBody = document.getElementById('val-history-rows');
-          historyBody.innerHTML = '';
-          
-          const recentLogs = [...completed].reverse().slice(0, 15);
-          recentLogs.forEach(e => {
-            const row = document.createElement('tr');
-            const entryV12 = e.pipeline_metadata !== undefined;
-            const dateStr = entryV12 ? e.pipeline_metadata.date : e.date;
-            
-            // Real picks
-            let realPicks = [];
-            if (entryV12 && e.bets) {
-              realPicks = e.bets.filter(b => b.decision === 'BET').map(b => b.number);
-            }
-            const realPicksHtml = realPicks.length > 0
-              ? `<span style="color: var(--primary); font-weight: 700;">${realPicks.map(n => String(n).padStart(2, '0')).join(', ')}</span>`
-              : `<span style="color: var(--text-muted); font-size: 0.85rem;">🔒 SKIP</span>`;
-
-            // Paper-Trade picks
-            let paperPicks = [];
-            if (entryV12 && e.bets) {
-              paperPicks = e.bets.map(b => b.number);
-            } else if (e.ensemble_picks) {
-              paperPicks = e.ensemble_picks;
-            }
-            const paperPicksHtml = paperPicks.length > 0
-              ? `<span style="font-weight: 700; font-family: monospace; color: var(--accent); font-size: 1.05rem;">${paperPicks.map(n => String(n).padStart(2, '0')).join(', ')}</span>`
-              : `<span class="pnl-badge badge-gray" style="font-size: 0.78rem;">🛡️ SKIP (Bảo toàn)</span>`;
-
-            // Hits & PnL Paper-Trade
-            let pHits = 0;
-            if (Array.isArray(e.actual_results) && paperPicks.length > 0) {
-              pHits = paperPicks.reduce((acc, num) => acc + e.actual_results.filter(x => x === num).length, 0);
-            }
-            const pCost = paperPicks.length * COST_PER_BET;
-            const pRev = pHits * PAYOUT_PER_HIT;
-            const pPnl = paperPicks.length > 0 ? (pRev - pCost) : 0;
-
-            let badgeHtml = '';
-            if (paperPicks.length === 0) {
-              badgeHtml = `<span class="pnl-badge badge-gray">🛡️ An toàn (0đ)</span>`;
-            } else if (pHits > 0) {
-              badgeHtml = `<span class="pnl-badge pnl-plus">🎉 Trúng ${pHits} nháy</span>`;
-            } else {
-              badgeHtml = `<span class="pnl-badge pnl-minus">Trượt</span>`;
-            }
-
-            let pnlHtml = '';
-            if (paperPicks.length === 0) {
-              pnlHtml = `<span style="color: var(--text-muted); font-weight: 500;">0đ</span>`;
-            } else if (pPnl >= 0) {
-              pnlHtml = `<span style="font-weight: 700; color: var(--success);">+${(pPnl * 1000).toLocaleString('vi-VN')}đ</span>`;
-            } else {
-              pnlHtml = `<span style="font-weight: 700; color: var(--danger);">-${(Math.abs(pPnl) * 1000).toLocaleString('vi-VN')}đ</span>`;
-            }
-
-            const uniqueActual = Array.isArray(e.actual_results) ? [...new Set(e.actual_results)].sort((a,b)=>a-b) : [];
-            const actualStr = uniqueActual.slice(0, 8).map(n => String(n).padStart(2, '0')).join(' ') + (uniqueActual.length > 8 ? '...' : '');
-
-            row.innerHTML = `
-              <td>${dateStr}</td>
-              <td>${realPicksHtml}</td>
-              <td>${paperPicksHtml}</td>
-              <td>${badgeHtml}</td>
-              <td style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted);">${actualStr}</td>
-              <td>${pnlHtml}</td>
-            `;
-            historyBody.appendChild(row);
-          });
         }
 
         // --- 5. Quy tắc lọc ---
@@ -1024,7 +784,7 @@
           labels: labels,
           datasets: [
             {
-              label: 'XPIS Paper-Trade (Chiến lược đề xuất) (đ)',
+              label: 'Top-6 mô phỏng (đ)',
               data: paperData,
               borderColor: '#10b981',
               backgroundColor: 'rgba(16, 185, 129, 0.12)',
@@ -1035,7 +795,7 @@
               pointHoverRadius: 6
             },
             {
-              label: 'Benchmark Cược Mù Top 2 (đ)',
+              label: 'Đối chiếu 2 số đầu (đ)',
               data: benchData || [],
               borderColor: '#f59e0b',
               backgroundColor: 'rgba(245, 158, 11, 0.05)',

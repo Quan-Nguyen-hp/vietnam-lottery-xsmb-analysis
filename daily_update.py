@@ -47,6 +47,18 @@ def save_log(log: list) -> None:
         json.dump(log, f, ensure_ascii=False, indent=2)
 
 
+def evaluate_draw_coverage(entry: dict, actual_counts: dict[int, int]) -> None:
+    """Score only the list saved before the draw, independently of policy PnL."""
+    coverage = entry.get("draw_coverage")
+    if coverage:
+        hits = sum(actual_counts.get(n, 0) for n in coverage["numbers"])
+        coverage["evaluation"] = {
+            "any_hit": hits > 0,
+            "count_hits": hits,
+            "pnl_k": hits * PAYOUT_PER_HIT - coverage["cost_k"],
+        }
+
+
 def evaluate_count_challenger(entry: dict, actual_counts: dict[int, int]) -> dict | None:
     """Chấm shadow challenger theo số nháy; không thay đổi kết quả production."""
     challenger = entry.get("count_challenger")
@@ -159,6 +171,7 @@ def main():
         entry["pnl_k"] = pnl
 
         # Chấm shadow count challenger độc lập; đây là PnL giả lập, không phải tiền thật.
+        evaluate_draw_coverage(entry, actual_counts)
         evaluate_count_challenger(entry, actual_counts)
         
         # Nếu là v1.2, ghi nhận kết quả và PnL trực tiếp vào danh sách bets để Dashboard hiển thị
@@ -179,6 +192,8 @@ def main():
         print(f"  Chi phí  : {cost:,}k đ")
         print(f"  Thu về   : {revenue:,}k đ")
         print(f"  Lãi/Lỗ  : {pnl:+,}k đ")
+        if evaluation := entry.get("draw_coverage", {}).get("evaluation"):
+            print(f"  Top-6 mô phỏng · {evaluation['count_hits']} nháy · {evaluation['pnl_k']:+g} nghìn đồng")
         challenger = entry.get("count_challenger")
         if challenger:
             shadow_numbers = [pick["number"] for pick in challenger.get("picks", [])]
