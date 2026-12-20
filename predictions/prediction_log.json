@@ -81227,16 +81227,25 @@
           "expected_count": 0.3573482900746212,
           "lower_bound_95": 0.28349603963630876,
           "expected_value_k": 8.377480717387499,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 54,
           "expected_count": 0.3502733325112834,
           "lower_bound_95": 0.2771558185480999,
           "expected_value_k": 7.677059918617054,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -82783,7 +82792,39 @@
       0.2384221583282775,
       0.2389798052748106,
       0.23790344345383707
-    ]
+    ],
+    "actual_results": [
+      45,
+      99,
+      17,
+      70,
+      24,
+      62,
+      37,
+      18,
+      48,
+      52,
+      95,
+      22,
+      38,
+      18,
+      43,
+      31,
+      79,
+      17,
+      34,
+      94,
+      99,
+      81,
+      73,
+      3,
+      86,
+      61,
+      71
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -84992,16 +85033,25 @@
           "expected_count": 0.3572358478623625,
           "lower_bound_95": 0.2833952174093558,
           "expected_value_k": 8.36634893837389,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 83,
           "expected_count": 0.35400350994899155,
           "lower_bound_95": 0.28049770063438306,
           "expected_value_k": 8.04634748495016,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -86548,7 +86598,39 @@
       0.23802491845434298,
       0.24265621542060853,
       0.23101772901357878
-    ]
+    ],
+    "actual_results": [
+      44,
+      80,
+      84,
+      48,
+      13,
+      69,
+      30,
+      63,
+      20,
+      62,
+      57,
+      95,
+      29,
+      46,
+      16,
+      63,
+      26,
+      7,
+      16,
+      50,
+      78,
+      21,
+      93,
+      77,
+      34,
+      70,
+      20
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -98210,7 +98292,9 @@
             "bayesian_posterior": "+0.0001"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       },
       {
         "number": 62,
@@ -98237,7 +98321,9 @@
             "bayesian_posterior": "+0.0001"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 1,
+        "pnl": 99.0
       }
     ],
     "count_challenger": {
@@ -98459,16 +98545,25 @@
           "expected_count": 0.35354180021144976,
           "lower_bound_95": 0.28008394158127387,
           "expected_value_k": 8.000638220933524,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         },
         {
           "number": 17,
           "expected_count": 0.3463472999808678,
           "lower_bound_95": 0.27364070890709913,
           "expected_value_k": 7.288382698105913,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -100015,7 +100110,39 @@
       0.2266281832423042,
       0.24939483239168578,
       0.23421930167733157
-    ]
+    ],
+    "actual_results": [
+      90,
+      49,
+      62,
+      34,
+      77,
+      41,
+      34,
+      40,
+      28,
+      3,
+      57,
+      11,
+      8,
+      31,
+      96,
+      48,
+      46,
+      34,
+      31,
+      71,
+      52,
+      63,
+      64,
+      48,
+      16,
+      50,
+      19
+    ],
+    "ensemble_hits": 1,
+    "revenue_k": 99.0,
+    "pnl_k": 45.0
   },
   {
     "pipeline_metadata": {
@@ -111683,7 +111810,9 @@
             "markov_order2": "-0.0001"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -111905,9 +112034,17 @@
           "expected_count": 0.35771535128149357,
           "lower_bound_95": 0.28382518078140484,
           "expected_value_k": 8.41381977686786,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 27.0,
+        "revenue_k": 0.0,
+        "pnl_k": -27.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -113454,7 +113591,39 @@
       0.2313208114727032,
       0.24605228676451105,
       0.20268686312724044
-    ]
+    ],
+    "actual_results": [
+      22,
+      92,
+      89,
+      2,
+      18,
+      88,
+      98,
+      51,
+      17,
+      55,
+      29,
+      8,
+      71,
+      48,
+      57,
+      96,
+      79,
+      72,
+      48,
+      93,
+      56,
+      13,
+      47,
+      75,
+      94,
+      24,
+      31
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -125071,7 +125240,9 @@
             "delay_std": "-0.0142"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -125293,9 +125464,17 @@
           "expected_count": 0.35417447053244105,
           "lower_bound_95": 0.28065091410678833,
           "expected_value_k": 8.063272582711662,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 27.0,
+        "revenue_k": 0.0,
+        "pnl_k": -27.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -126842,7 +127021,39 @@
       0.24065550467555558,
       0.23759886718927195,
       0.2430601950696596
-    ]
+    ],
+    "actual_results": [
+      32,
+      99,
+      31,
+      90,
+      8,
+      14,
+      48,
+      30,
+      86,
+      32,
+      29,
+      68,
+      96,
+      72,
+      59,
+      83,
+      54,
+      16,
+      46,
+      93,
+      13,
+      0,
+      32,
+      56,
+      78,
+      32,
+      75
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -138667,7 +138878,14 @@
         0.1685955398176984,
         0.24445383404987317
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -140214,7 +140432,39 @@
       0.2378743412755447,
       0.23821587190146568,
       0.20946629069844577
-    ]
+    ],
+    "actual_results": [
+      15,
+      8,
+      46,
+      46,
+      91,
+      34,
+      44,
+      0,
+      56,
+      67,
+      33,
+      33,
+      49,
+      37,
+      22,
+      12,
+      39,
+      10,
+      8,
+      57,
+      33,
+      52,
+      44,
+      87,
+      97,
+      75,
+      22
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -140326,7 +140576,9 @@
             "markov_order1": "+0.0006"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -140542,7 +140794,14 @@
         0.16707644604447355,
         0.2423134722806935
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -142089,7 +142348,39 @@
       0.2312419315637979,
       0.23264772819630108,
       0.24205642022291438
-    ]
+    ],
+    "actual_results": [
+      51,
+      89,
+      14,
+      29,
+      3,
+      25,
+      86,
+      65,
+      33,
+      5,
+      85,
+      2,
+      19,
+      46,
+      66,
+      37,
+      69,
+      77,
+      55,
+      23,
+      73,
+      10,
+      75,
+      63,
+      19,
+      26,
+      67
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -142201,7 +142492,9 @@
             "delay_std": "-0.0130"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -142417,7 +142710,14 @@
         0.16535811014965718,
         0.24008230817362872
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -143964,7 +144264,39 @@
       0.2341888627572222,
       0.23516659465473577,
       0.21455211781548475
-    ]
+    ],
+    "actual_results": [
+      42,
+      85,
+      97,
+      91,
+      6,
+      88,
+      48,
+      72,
+      98,
+      71,
+      23,
+      91,
+      85,
+      1,
+      72,
+      84,
+      40,
+      2,
+      25,
+      75,
+      30,
+      11,
+      60,
+      17,
+      63,
+      60,
+      90
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -144264,7 +144596,14 @@
         0.17064675552536904,
         0.23797756913295665
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -145811,7 +146150,39 @@
       0.22880848319070363,
       0.24255565727573555,
       0.22437625334594505
-    ]
+    ],
+    "actual_results": [
+      8,
+      35,
+      7,
+      39,
+      92,
+      0,
+      65,
+      4,
+      9,
+      92,
+      37,
+      53,
+      91,
+      34,
+      49,
+      96,
+      52,
+      91,
+      35,
+      50,
+      90,
+      55,
+      95,
+      50,
+      15,
+      7,
+      4
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -146111,7 +146482,14 @@
         0.16911075985146337,
         0.23588998786857246
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -147658,7 +148036,39 @@
       0.2354436527187722,
       0.23627987975634884,
       0.23625787147843336
-    ]
+    ],
+    "actual_results": [
+      83,
+      99,
+      6,
+      70,
+      51,
+      9,
+      57,
+      67,
+      50,
+      45,
+      19,
+      6,
+      75,
+      44,
+      54,
+      13,
+      2,
+      85,
+      38,
+      37,
+      94,
+      75,
+      9,
+      84,
+      65,
+      87,
+      63
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -151760,7 +152170,14 @@
         0.16436743646614227,
         0.2364311288990016
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -153307,7 +153724,39 @@
       0.23369458392795325,
       0.23568286191496984,
       0.23240757011811827
-    ]
+    ],
+    "actual_results": [
+      54,
+      19,
+      1,
+      95,
+      52,
+      62,
+      53,
+      38,
+      89,
+      45,
+      66,
+      47,
+      94,
+      72,
+      25,
+      51,
+      74,
+      80,
+      35,
+      47,
+      53,
+      48,
+      31,
+      44,
+      70,
+      72,
+      15
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -153607,7 +154056,14 @@
         0.16288320409259982,
         0.23435615697863854
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -155154,7 +155610,39 @@
       0.2361685598606388,
       0.2361745166619241,
       0.23648993896137796
-    ]
+    ],
+    "actual_results": [
+      54,
+      33,
+      51,
+      71,
+      51,
+      14,
+      89,
+      45,
+      43,
+      88,
+      84,
+      76,
+      45,
+      86,
+      60,
+      78,
+      8,
+      97,
+      36,
+      19,
+      72,
+      75,
+      5,
+      49,
+      97,
+      79,
+      70
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -155266,7 +155754,9 @@
             "delay_volatility": "-0.0839"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 1,
+        "pnl": 99.0
       }
     ],
     "count_challenger": {
@@ -155482,7 +155972,14 @@
         0.16141121666612857,
         0.23219006541274992
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -157029,7 +157526,39 @@
       0.23586267733246558,
       0.23612630389902337,
       0.23784621989046406
-    ]
+    ],
+    "actual_results": [
+      88,
+      38,
+      92,
+      65,
+      16,
+      70,
+      75,
+      69,
+      45,
+      2,
+      98,
+      12,
+      45,
+      59,
+      34,
+      2,
+      23,
+      62,
+      80,
+      80,
+      75,
+      94,
+      9,
+      48,
+      60,
+      14,
+      58
+    ],
+    "ensemble_hits": 1,
+    "revenue_k": 99.0,
+    "pnl_k": 72.0
   },
   {
     "pipeline_metadata": {
@@ -157329,7 +157858,14 @@
         0.16672216805114953,
         0.230149686614065
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -158876,7 +159412,39 @@
       0.23637538757398674,
       0.23870466487140066,
       0.2395299129172057
-    ]
+    ],
+    "actual_results": [
+      39,
+      43,
+      11,
+      82,
+      35,
+      43,
+      73,
+      2,
+      55,
+      35,
+      46,
+      92,
+      33,
+      40,
+      79,
+      34,
+      69,
+      55,
+      59,
+      96,
+      75,
+      91,
+      44,
+      26,
+      35,
+      37,
+      6
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -159176,7 +159744,14 @@
         0.1652185168239131,
         0.22812595717098794
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -160723,7 +161298,39 @@
       0.23593380410170445,
       0.2319212638489934,
       0.23669891200313492
-    ]
+    ],
+    "actual_results": [
+      35,
+      82,
+      15,
+      6,
+      15,
+      63,
+      9,
+      2,
+      51,
+      75,
+      4,
+      52,
+      81,
+      51,
+      34,
+      77,
+      1,
+      72,
+      24,
+      54,
+      65,
+      90,
+      54,
+      2,
+      13,
+      3,
+      63
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -161023,7 +161630,14 @@
         0.16372726472724472,
         0.22611874552280442
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -162570,7 +163184,39 @@
       0.23499455975397485,
       0.22548402720397906,
       0.23126504955224933
-    ]
+    ],
+    "actual_results": [
+      53,
+      34,
+      94,
+      21,
+      66,
+      67,
+      93,
+      44,
+      50,
+      79,
+      97,
+      63,
+      10,
+      36,
+      27,
+      78,
+      76,
+      22,
+      33,
+      22,
+      90,
+      86,
+      4,
+      30,
+      71,
+      18,
+      43
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -162876,9 +163522,17 @@
           "expected_count": 0.34669774729163916,
           "lower_bound_95": 0.27395438187718224,
           "expected_value_k": 7.323076981872276,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 27.0,
+        "revenue_k": 0.0,
+        "pnl_k": -27.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -164425,7 +165079,39 @@
       0.23421118695565515,
       0.23568075361319799,
       0.23427566889234694
-    ]
+    ],
+    "actual_results": [
+      63,
+      24,
+      51,
+      66,
+      46,
+      31,
+      43,
+      98,
+      75,
+      47,
+      81,
+      39,
+      14,
+      41,
+      17,
+      56,
+      51,
+      17,
+      84,
+      91,
+      67,
+      55,
+      53,
+      53,
+      89,
+      6,
+      41
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -164537,7 +165223,9 @@
             "delay_acceleration": "+0.0473"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -164759,9 +165447,17 @@
           "expected_count": 0.3490452558771482,
           "lower_bound_95": 0.27605603137524504,
           "expected_value_k": 7.555480331837671,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 27.0,
+        "revenue_k": 0.0,
+        "pnl_k": -27.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -166308,7 +167004,39 @@
       0.23125380713412017,
       0.2500071335658328,
       0.22936893002157432
-    ]
+    ],
+    "actual_results": [
+      87,
+      80,
+      24,
+      61,
+      37,
+      68,
+      56,
+      58,
+      6,
+      45,
+      82,
+      75,
+      96,
+      72,
+      88,
+      87,
+      26,
+      16,
+      24,
+      81,
+      57,
+      40,
+      30,
+      49,
+      86,
+      38,
+      75
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -166420,7 +167148,9 @@
             "bayesian_posterior": "-0.0000"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 2,
+        "pnl": 198.0
       }
     ],
     "count_challenger": {
@@ -166642,9 +167372,17 @@
           "expected_count": 0.34636736191739403,
           "lower_bound_95": 0.2736586651337018,
           "expected_value_k": 7.2903688298220075,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 27.0,
+        "revenue_k": 99.0,
+        "pnl_k": 72.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -168191,7 +168929,39 @@
       0.23289917402431964,
       0.24760548019883322,
       0.2463002428522031
-    ]
+    ],
+    "actual_results": [
+      18,
+      79,
+      58,
+      75,
+      77,
+      62,
+      78,
+      45,
+      67,
+      70,
+      40,
+      71,
+      18,
+      77,
+      74,
+      75,
+      87,
+      99,
+      78,
+      17,
+      19,
+      14,
+      63,
+      78,
+      95,
+      84,
+      51
+    ],
+    "ensemble_hits": 2,
+    "revenue_k": 198.0,
+    "pnl_k": 171.0
   },
   {
     "pipeline_metadata": {
@@ -177978,7 +178748,14 @@
         0.16369217747456594,
         0.2288290516758722
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -179525,7 +180302,39 @@
       0.23632252852865138,
       0.23647556061582764,
       0.2416173666060304
-    ]
+    ],
+    "actual_results": [
+      90,
+      66,
+      40,
+      89,
+      96,
+      37,
+      50,
+      34,
+      74,
+      71,
+      8,
+      44,
+      75,
+      95,
+      28,
+      75,
+      6,
+      86,
+      60,
+      58,
+      58,
+      74,
+      23,
+      4,
+      83,
+      55,
+      35
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -191240,7 +192049,14 @@
         0.17312916529978445,
         0.22181250180110246
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -192787,7 +193603,39 @@
       0.23883145072700324,
       0.22607247017328472,
       0.24332001644994544
-    ]
+    ],
+    "actual_results": [
+      21,
+      97,
+      64,
+      28,
+      25,
+      97,
+      26,
+      10,
+      89,
+      76,
+      23,
+      44,
+      38,
+      13,
+      35,
+      31,
+      47,
+      47,
+      34,
+      50,
+      4,
+      43,
+      94,
+      92,
+      66,
+      69,
+      82
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -193087,7 +193935,14 @@
         0.17157272383126554,
         0.21974914014761104
       ],
-      "picks": []
+      "picks": [],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 0.0,
+        "revenue_k": 0.0,
+        "pnl_k": 0.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -194634,7 +195489,39 @@
       0.23843733307591644,
       0.24156173140298962,
       0.2430130147244696
-    ]
+    ],
+    "actual_results": [
+      91,
+      16,
+      73,
+      1,
+      85,
+      69,
+      34,
+      24,
+      76,
+      72,
+      93,
+      79,
+      28,
+      19,
+      32,
+      66,
+      93,
+      69,
+      96,
+      34,
+      47,
+      86,
+      7,
+      19,
+      41,
+      91,
+      6
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -194746,7 +195633,9 @@
             "markov_order2": "-0.0000"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -194968,9 +195857,17 @@
           "expected_count": 0.3489391171340447,
           "lower_bound_95": 0.27596099086860154,
           "expected_value_k": 7.544972596270426,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 27.0,
+        "revenue_k": 0.0,
+        "pnl_k": -27.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -196517,7 +197414,39 @@
       0.23846360801089847,
       0.23792268495332922,
       0.234537821169879
-    ]
+    ],
+    "actual_results": [
+      75,
+      90,
+      31,
+      68,
+      39,
+      73,
+      8,
+      41,
+      27,
+      88,
+      48,
+      83,
+      50,
+      61,
+      28,
+      17,
+      85,
+      52,
+      75,
+      61,
+      1,
+      97,
+      49,
+      58,
+      30,
+      5,
+      41
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -196629,7 +197558,9 @@
             "delay_momentum": "+0.1957"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 1,
+        "pnl": 99.0
       }
     ],
     "count_challenger": {
@@ -196851,9 +197782,17 @@
           "expected_count": 0.34626203747643136,
           "lower_bound_95": 0.2735643962740953,
           "expected_value_k": 7.279941710166703,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 27.0,
+        "revenue_k": 99.0,
+        "pnl_k": 72.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -198400,7 +199339,39 @@
       0.23814828683573963,
       0.2396292447830801,
       0.2335618789372872
-    ]
+    ],
+    "actual_results": [
+      1,
+      45,
+      88,
+      37,
+      5,
+      92,
+      17,
+      6,
+      25,
+      81,
+      52,
+      34,
+      0,
+      27,
+      85,
+      23,
+      84,
+      52,
+      49,
+      51,
+      59,
+      26,
+      69,
+      96,
+      49,
+      18,
+      55
+    ],
+    "ensemble_hits": 1,
+    "revenue_k": 99.0,
+    "pnl_k": 72.0
   },
   {
     "pipeline_metadata": {
@@ -198706,9 +199677,17 @@
           "expected_count": 0.35127755025486607,
           "lower_bound_95": 0.27805529901053794,
           "expected_value_k": 7.776477475231744,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 27.0,
+        "revenue_k": 0.0,
+        "pnl_k": -27.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -200255,7 +201234,39 @@
       0.23938102231062994,
       0.23836728418677033,
       0.24390932144233482
-    ]
+    ],
+    "actual_results": [
+      59,
+      81,
+      63,
+      53,
+      52,
+      6,
+      42,
+      4,
+      3,
+      14,
+      23,
+      37,
+      70,
+      12,
+      60,
+      47,
+      33,
+      65,
+      71,
+      75,
+      57,
+      36,
+      24,
+      94,
+      77,
+      48,
+      25
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -202270,7 +203281,9 @@
             "cond_prob_tail_cam": "+0.0014"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -202492,16 +203505,25 @@
           "expected_count": 0.35370201847843596,
           "lower_bound_95": 0.280227516897274,
           "expected_value_k": 8.01649982936516,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.34701693518767657,
           "lower_bound_95": 0.2742400918226279,
           "expected_value_k": 7.35467658357998,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -204048,7 +205070,39 @@
       0.2368053620993283,
       0.236978638853727,
       0.23658823705296164
-    ]
+    ],
+    "actual_results": [
+      17,
+      88,
+      37,
+      40,
+      6,
+      98,
+      24,
+      17,
+      49,
+      62,
+      87,
+      26,
+      52,
+      69,
+      9,
+      40,
+      74,
+      6,
+      7,
+      79,
+      81,
+      11,
+      89,
+      54,
+      16,
+      3,
+      91
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -204354,16 +205408,25 @@
           "expected_count": 0.3521484349810515,
           "lower_bound_95": 0.27883547388959506,
           "expected_value_k": 7.862695063124093,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 34,
           "expected_count": 0.35098839758576406,
           "lower_bound_95": 0.277796288842941,
           "expected_value_k": 7.747851360990644,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -205910,7 +206973,39 @@
       0.23677881657825048,
       0.24313857400573535,
       0.23715972442633396
-    ]
+    ],
+    "actual_results": [
+      29,
+      81,
+      62,
+      24,
+      83,
+      99,
+      37,
+      22,
+      34,
+      11,
+      43,
+      10,
+      64,
+      9,
+      25,
+      53,
+      97,
+      79,
+      72,
+      88,
+      45,
+      33,
+      95,
+      76,
+      64,
+      6,
+      17
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -206216,16 +207311,25 @@
           "expected_count": 0.35608942810620625,
           "lower_bound_95": 0.28236737531354694,
           "expected_value_k": 8.252853382514417,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         },
         {
           "number": 52,
           "expected_count": 0.34944673326445647,
           "lower_bound_95": 0.2764155441445564,
           "expected_value_k": 7.595226593181188,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -207772,7 +208876,39 @@
       0.23695076279523142,
       0.2366974953947709,
       0.2379054821372061
-    ]
+    ],
+    "actual_results": [
+      46,
+      71,
+      24,
+      55,
+      86,
+      94,
+      13,
+      10,
+      90,
+      11,
+      16,
+      47,
+      90,
+      94,
+      1,
+      71,
+      50,
+      14,
+      94,
+      65,
+      56,
+      51,
+      14,
+      0,
+      13,
+      98,
+      34
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -208078,16 +209214,25 @@
           "expected_count": 0.3611513232463812,
           "lower_bound_95": 0.28690713131126705,
           "expected_value_k": 8.753981001391743,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.34676575914861274,
           "lower_bound_95": 0.2740152590342727,
           "expected_value_k": 7.329810155712664,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -209634,7 +210779,39 @@
       0.23687546952818403,
       0.2344713387483701,
       0.23678329199000878
-    ]
+    ],
+    "actual_results": [
+      46,
+      75,
+      64,
+      86,
+      46,
+      48,
+      87,
+      40,
+      76,
+      83,
+      87,
+      84,
+      26,
+      17,
+      2,
+      59,
+      67,
+      17,
+      24,
+      90,
+      88,
+      62,
+      17,
+      79,
+      13,
+      35,
+      92
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -209940,9 +211117,17 @@
           "expected_count": 0.35838055088722587,
           "lower_bound_95": 0.2844217100281932,
           "expected_value_k": 8.479674537835358,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 2
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 2,
+        "cost_k": 27.0,
+        "revenue_k": 198.0,
+        "pnl_k": 171.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -211489,7 +212674,39 @@
       0.22791420033858467,
       0.2280626545143247,
       0.2523603546649568
-    ]
+    ],
+    "actual_results": [
+      2,
+      0,
+      23,
+      56,
+      81,
+      35,
+      30,
+      49,
+      93,
+      19,
+      34,
+      71,
+      7,
+      33,
+      52,
+      83,
+      94,
+      30,
+      44,
+      40,
+      34,
+      94,
+      67,
+      63,
+      53,
+      3,
+      16
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -211795,16 +213012,25 @@
           "expected_count": 0.3712187007781099,
           "lower_bound_95": 0.2959468139092223,
           "expected_value_k": 9.75065137703288,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 2
         },
         {
           "number": 52,
           "expected_count": 0.34925919121395016,
           "lower_bound_95": 0.2762476020155916,
           "expected_value_k": 7.576659930181066,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 2
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 4,
+        "cost_k": 54.0,
+        "revenue_k": 396.0,
+        "pnl_k": 342.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -213351,7 +214577,39 @@
       0.2372430444033216,
       0.23031572522066668,
       0.23926570721486168
-    ]
+    ],
+    "actual_results": [
+      77,
+      82,
+      10,
+      87,
+      22,
+      13,
+      29,
+      72,
+      6,
+      34,
+      19,
+      84,
+      34,
+      28,
+      78,
+      6,
+      99,
+      19,
+      69,
+      64,
+      74,
+      52,
+      52,
+      93,
+      70,
+      78,
+      73
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -213463,7 +214721,9 @@
             "cond_prob_tail_cam": "-0.0000"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -213685,16 +214945,25 @@
           "expected_count": 0.38383657706240004,
           "lower_bound_95": 0.3072961187385543,
           "expected_value_k": 10.999821129177604,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         },
         {
           "number": 52,
           "expected_count": 0.36216732066640267,
           "lower_bound_95": 0.2878187695257467,
           "expected_value_k": 8.854564745973867,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -215241,7 +216510,39 @@
       0.2363940131123441,
       0.229934390239943,
       0.2598071136547041
-    ]
+    ],
+    "actual_results": [
+      14,
+      96,
+      8,
+      11,
+      77,
+      56,
+      90,
+      62,
+      4,
+      14,
+      99,
+      63,
+      60,
+      0,
+      57,
+      71,
+      34,
+      23,
+      26,
+      73,
+      63,
+      53,
+      62,
+      86,
+      16,
+      12,
+      43
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -215353,7 +216654,9 @@
             "delay_momentum": "-0.0299"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       },
       {
         "number": 37,
@@ -215380,7 +216683,9 @@
             "delay_momentum": "+0.1751"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -215602,16 +216907,25 @@
           "expected_count": 0.3886855945847331,
           "lower_bound_95": 0.3116631848036275,
           "expected_value_k": 11.479873863888578,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.3593887535204443,
           "lower_bound_95": 0.28532595455137405,
           "expected_value_k": 8.579486598523985,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -217158,7 +218472,39 @@
       0.2375562481285139,
       0.24453379475108344,
       0.2807836556632495
-    ]
+    ],
+    "actual_results": [
+      26,
+      90,
+      38,
+      1,
+      56,
+      59,
+      17,
+      70,
+      7,
+      28,
+      97,
+      32,
+      5,
+      4,
+      28,
+      4,
+      45,
+      96,
+      79,
+      44,
+      8,
+      82,
+      51,
+      47,
+      87,
+      89,
+      41
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -54.0
   },
   {
     "pipeline_metadata": {
@@ -217464,16 +218810,25 @@
           "expected_count": 0.38570357781625914,
           "lower_bound_95": 0.30897719694920833,
           "expected_value_k": 11.184654203809657,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.35663150369094154,
           "lower_bound_95": 0.282853358629909,
           "expected_value_k": 8.306518865403213,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -219020,7 +220375,39 @@
       0.23775923543445815,
       0.22401677868722197,
       0.26071250675281354
-    ]
+    ],
+    "actual_results": [
+      72,
+      96,
+      10,
+      90,
+      75,
+      4,
+      51,
+      31,
+      12,
+      83,
+      81,
+      77,
+      26,
+      58,
+      88,
+      20,
+      88,
+      25,
+      96,
+      53,
+      72,
+      86,
+      32,
+      92,
+      59,
+      52,
+      83
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -219326,16 +220713,25 @@
           "expected_count": 0.3826226606099309,
           "lower_bound_95": 0.306203331049621,
           "expected_value_k": 10.87964340038316,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.361689239998101,
           "lower_bound_95": 0.2873897771392169,
           "expected_value_k": 8.807234759811998,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -220882,7 +222278,39 @@
       0.236751652924214,
       0.19248399565094884,
       0.26329438514930315
-    ]
+    ],
+    "actual_results": [
+      83,
+      92,
+      1,
+      18,
+      41,
+      89,
+      6,
+      94,
+      23,
+      35,
+      89,
+      0,
+      39,
+      68,
+      70,
+      57,
+      14,
+      50,
+      94,
+      47,
+      68,
+      93,
+      7,
+      14,
+      0,
+      83,
+      56
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -221188,16 +222616,25 @@
           "expected_count": 0.3796871589967159,
           "lower_bound_95": 0.3035615404642332,
           "expected_value_k": 10.589028740674877,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         },
         {
           "number": 52,
           "expected_count": 0.3589143407127203,
           "lower_bound_95": 0.2849004413588924,
           "expected_value_k": 8.532519730559315,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -222744,7 +224181,39 @@
       0.23698962123575587,
       0.23787424597533294,
       0.2557876353874703
-    ]
+    ],
+    "actual_results": [
+      29,
+      79,
+      60,
+      80,
+      49,
+      93,
+      46,
+      6,
+      72,
+      71,
+      60,
+      5,
+      76,
+      68,
+      94,
+      78,
+      4,
+      24,
+      88,
+      97,
+      14,
+      93,
+      10,
+      51,
+      34,
+      12,
+      95
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -223050,16 +224519,25 @@
           "expected_count": 0.3845680110774262,
           "lower_bound_95": 0.30795466020928913,
           "expected_value_k": 11.072233096665194,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.3560389519730253,
           "lower_bound_95": 0.2823221244633176,
           "expected_value_k": 8.247856245329508,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -224606,7 +226084,39 @@
       0.22996364193692523,
       0.22603400326602271,
       0.2709887258943502
-    ]
+    ],
+    "actual_results": [
+      54,
+      76,
+      9,
+      63,
+      89,
+      69,
+      53,
+      3,
+      81,
+      96,
+      1,
+      20,
+      91,
+      7,
+      32,
+      92,
+      1,
+      24,
+      85,
+      25,
+      36,
+      72,
+      92,
+      48,
+      27,
+      33,
+      99
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -224912,16 +226422,25 @@
           "expected_count": 0.3816175846308872,
           "lower_bound_95": 0.3052986904945513,
           "expected_value_k": 10.780140878457829,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.35330740200100286,
           "lower_bound_95": 0.2798738986882046,
           "expected_value_k": 7.977432798099279,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -226468,7 +227987,39 @@
       0.23540519683497668,
       0.23157790685076404,
       0.25661297075354816
-    ]
+    ],
+    "actual_results": [
+      51,
+      1,
+      12,
+      32,
+      67,
+      24,
+      12,
+      99,
+      91,
+      79,
+      9,
+      68,
+      65,
+      62,
+      0,
+      31,
+      4,
+      29,
+      53,
+      35,
+      46,
+      99,
+      98,
+      23,
+      0,
+      57,
+      61
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -226774,16 +228325,25 @@
           "expected_count": 0.3786897940145934,
           "lower_bound_95": 0.30266422489129263,
           "expected_value_k": 10.490289607444744,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         },
         {
           "number": 52,
           "expected_count": 0.3505968086271513,
           "lower_bound_95": 0.27744554057942344,
           "expected_value_k": 7.709084054087981,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -228330,7 +229890,39 @@
       0.24045172760680003,
       0.22876879207680373,
       0.22979757393307332
-    ]
+    ],
+    "actual_results": [
+      93,
+      91,
+      12,
+      90,
+      26,
+      34,
+      38,
+      77,
+      65,
+      40,
+      90,
+      14,
+      20,
+      60,
+      56,
+      76,
+      15,
+      48,
+      78,
+      16,
+      11,
+      98,
+      17,
+      31,
+      28,
+      73,
+      48
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -228442,7 +230034,9 @@
             "markov_order2": "-0.0001"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -228664,16 +230258,25 @@
           "expected_count": 0.383578297933042,
           "lower_bound_95": 0.30706359553083884,
           "expected_value_k": 10.974251495371156,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.34790701107132327,
           "lower_bound_95": 0.27503689354204114,
           "expected_value_k": 7.442794096061,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -230220,7 +231823,39 @@
       0.2374613508781219,
       0.23705225975924255,
       0.23796508771723981
-    ]
+    ],
+    "actual_results": [
+      25,
+      38,
+      93,
+      72,
+      83,
+      64,
+      26,
+      80,
+      80,
+      97,
+      3,
+      45,
+      83,
+      23,
+      23,
+      86,
+      39,
+      36,
+      9,
+      85,
+      40,
+      82,
+      69,
+      44,
+      12,
+      25,
+      65
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -230526,9 +232161,17 @@
           "expected_count": 0.3805136859881841,
           "lower_bound_95": 0.30430525497153227,
           "expected_value_k": 10.670854912830222,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 27.0,
+        "revenue_k": 0.0,
+        "pnl_k": -27.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -232075,7 +233718,39 @@
       0.2367329594259603,
       0.2301075045509855,
       0.2407762322761246
-    ]
+    ],
+    "actual_results": [
+      3,
+      14,
+      54,
+      48,
+      23,
+      32,
+      4,
+      91,
+      32,
+      6,
+      6,
+      45,
+      29,
+      32,
+      79,
+      12,
+      86,
+      7,
+      60,
+      26,
+      59,
+      41,
+      69,
+      47,
+      78,
+      97,
+      65
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -232381,16 +234056,25 @@
           "expected_count": 0.37747258591085037,
           "lower_bound_95": 0.3015692981655176,
           "expected_value_k": 10.369786005174184,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 14,
           "expected_count": 0.3466111297227627,
           "lower_bound_95": 0.27387685183066124,
           "expected_value_k": 7.314501842553504,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -233937,7 +235621,39 @@
       0.23726281886132153,
       0.2317364502559624,
       0.2413601246895593
-    ]
+    ],
+    "actual_results": [
+      65,
+      20,
+      69,
+      24,
+      5,
+      8,
+      29,
+      39,
+      35,
+      32,
+      76,
+      67,
+      67,
+      50,
+      62,
+      91,
+      17,
+      33,
+      46,
+      6,
+      48,
+      52,
+      73,
+      29,
+      57,
+      44,
+      70
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -234049,7 +235765,9 @@
             "delay_std": "-0.0007"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -234271,16 +235989,25 @@
           "expected_count": 0.37457659594747666,
           "lower_bound_95": 0.2989650358682647,
           "expected_value_k": 10.083082998800187,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.34775463632431064,
           "lower_bound_95": 0.2749004782057456,
           "expected_value_k": 7.427708996106752,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -235827,7 +237554,39 @@
       0.24690115161658333,
       0.21687110614176028,
       0.2582733262209054
-    ]
+    ],
+    "actual_results": [
+      15,
+      95,
+      10,
+      14,
+      17,
+      14,
+      60,
+      99,
+      76,
+      2,
+      33,
+      0,
+      48,
+      12,
+      42,
+      15,
+      0,
+      6,
+      52,
+      68,
+      47,
+      45,
+      45,
+      66,
+      71,
+      1,
+      86
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -236133,16 +237892,25 @@
           "expected_count": 0.37170282417472394,
           "lower_bound_95": 0.29638187053179266,
           "expected_value_k": 9.798579593297667,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         },
         {
           "number": 14,
           "expected_count": 0.3569007577048813,
           "lower_bound_95": 0.2830947669355811,
           "expected_value_k": 8.333175012783244,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 2,
+        "cost_k": 54.0,
+        "revenue_k": 198.0,
+        "pnl_k": 144.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -237689,7 +239457,39 @@
       0.2347904094929751,
       0.2044772225145863,
       0.26527692578586337
-    ]
+    ],
+    "actual_results": [
+      78,
+      62,
+      25,
+      43,
+      84,
+      76,
+      97,
+      57,
+      40,
+      36,
+      58,
+      33,
+      52,
+      52,
+      63,
+      17,
+      29,
+      96,
+      29,
+      32,
+      68,
+      92,
+      63,
+      65,
+      34,
+      73,
+      14
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -237995,16 +239795,25 @@
           "expected_count": 0.37664493250124315,
           "lower_bound_95": 0.3008249038997706,
           "expected_value_k": 10.287848317623073,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.3656390445618165,
           "lower_bound_95": 0.2909349919757078,
           "expected_value_k": 9.198265411619836,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -239551,7 +241360,39 @@
       0.23998963759213537,
       0.22499126761041746,
       0.23539483476859044
-    ]
+    ],
+    "actual_results": [
+      60,
+      87,
+      78,
+      92,
+      28,
+      26,
+      60,
+      19,
+      87,
+      44,
+      17,
+      20,
+      9,
+      92,
+      96,
+      84,
+      94,
+      89,
+      51,
+      92,
+      49,
+      84,
+      2,
+      68,
+      95,
+      46,
+      19
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -239857,16 +241698,25 @@
           "expected_count": 0.3736335137085567,
           "lower_bound_95": 0.2981171983139158,
           "expected_value_k": 9.989717857147113,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.3628338421635724,
           "lower_bound_95": 0.288416908087848,
           "expected_value_k": 8.920550374193667,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -241413,7 +243263,39 @@
       0.24913883982794235,
       0.23175572478642784,
       0.2469156457976669
-    ]
+    ],
+    "actual_results": [
+      4,
+      86,
+      28,
+      33,
+      67,
+      8,
+      91,
+      45,
+      8,
+      7,
+      83,
+      31,
+      92,
+      45,
+      6,
+      63,
+      75,
+      22,
+      6,
+      62,
+      25,
+      45,
+      1,
+      56,
+      4,
+      57,
+      11
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -241719,16 +243601,25 @@
           "expected_count": 0.3706451986826725,
           "lower_bound_95": 0.29543147869845215,
           "expected_value_k": 9.693874669584574,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.36005016142887064,
           "lower_bound_95": 0.28591924234857846,
           "expected_value_k": 8.644965981458192,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -243275,7 +245166,39 @@
       0.23936950897740242,
       0.21331498230229667,
       0.2487663608032356
-    ]
+    ],
+    "actual_results": [
+      86,
+      21,
+      82,
+      49,
+      4,
+      61,
+      92,
+      0,
+      96,
+      91,
+      8,
+      74,
+      48,
+      69,
+      32,
+      8,
+      49,
+      73,
+      17,
+      43,
+      59,
+      8,
+      96,
+      14,
+      99,
+      64,
+      13
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -243581,16 +245504,25 @@
           "expected_count": 0.36780158880099706,
           "lower_bound_95": 0.2928769461893521,
           "expected_value_k": 9.412357291298711,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 14,
           "expected_count": 0.3612424028483832,
           "lower_bound_95": 0.2869888495947144,
           "expected_value_k": 8.76299788198994,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -245137,7 +247069,39 @@
       0.2386472084895629,
       0.22944771051030338,
       0.2407964654883068
-    ]
+    ],
+    "actual_results": [
+      95,
+      45,
+      23,
+      61,
+      51,
+      36,
+      63,
+      24,
+      61,
+      71,
+      89,
+      94,
+      50,
+      0,
+      26,
+      9,
+      79,
+      28,
+      21,
+      35,
+      12,
+      75,
+      89,
+      50,
+      51,
+      52,
+      57
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -245443,16 +247407,25 @@
           "expected_count": 0.3648580166163942,
           "lower_bound_95": 0.2902337929552189,
           "expected_value_k": 9.120943645023026,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.36209791515394113,
           "lower_bound_95": 0.28775648840889767,
           "expected_value_k": 8.84769360024017,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -246999,7 +248972,39 @@
       0.23846675203324957,
       0.22008314495881123,
       0.24964528861308294
-    ]
+    ],
+    "actual_results": [
+      89,
+      30,
+      15,
+      85,
+      75,
+      84,
+      95,
+      78,
+      99,
+      23,
+      88,
+      53,
+      83,
+      0,
+      11,
+      79,
+      65,
+      49,
+      67,
+      53,
+      49,
+      19,
+      24,
+      98,
+      27,
+      40,
+      63
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -247305,16 +249310,25 @@
           "expected_count": 0.36193702767577035,
           "lower_bound_95": 0.2876121184706689,
           "expected_value_k": 8.831765739901265,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.359319880490804,
           "lower_bound_95": 0.28526417853535313,
           "expected_value_k": 8.572668168589594,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -248861,7 +250875,39 @@
       0.23605487066938124,
       0.238121179629226,
       0.24072210740421798
-    ]
+    ],
+    "actual_results": [
+      2,
+      91,
+      50,
+      35,
+      61,
+      79,
+      25,
+      39,
+      42,
+      14,
+      24,
+      54,
+      55,
+      52,
+      2,
+      35,
+      99,
+      67,
+      46,
+      92,
+      11,
+      87,
+      83,
+      89,
+      24,
+      30,
+      20
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -248973,7 +251019,9 @@
             "freq_365d": "+0.0009"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 1,
+        "pnl": 99.0
       }
     ],
     "count_challenger": {
@@ -249195,16 +251243,25 @@
           "expected_count": 0.3642352127959422,
           "lower_bound_95": 0.2896747072112271,
           "expected_value_k": 9.059286066798272,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 14,
           "expected_count": 0.3606646029936929,
           "lower_bound_95": 0.28647045702661467,
           "expected_value_k": 8.705795696375596,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -250751,7 +252808,39 @@
       0.23585353073573,
       0.2349147194596765,
       0.23532900550573677
-    ]
+    ],
+    "actual_results": [
+      21,
+      11,
+      61,
+      48,
+      83,
+      35,
+      70,
+      28,
+      37,
+      58,
+      13,
+      69,
+      40,
+      24,
+      64,
+      66,
+      76,
+      76,
+      51,
+      29,
+      50,
+      31,
+      85,
+      82,
+      54,
+      95,
+      34
+    ],
+    "ensemble_hits": 1,
+    "revenue_k": 99.0,
+    "pnl_k": 72.0
   },
   {
     "pipeline_metadata": {
@@ -251057,16 +253146,25 @@
           "expected_count": 0.36419856315337207,
           "lower_bound_95": 0.28964180883229995,
           "expected_value_k": 9.055657752183834,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         },
         {
           "number": 52,
           "expected_count": 0.3614407806704436,
           "lower_bound_95": 0.2871668418857332,
           "expected_value_k": 8.78263728637392,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -252613,7 +254711,39 @@
       0.2401196756838192,
       0.23967963546575993,
       0.2340388079349793
-    ]
+    ],
+    "actual_results": [
+      34,
+      92,
+      42,
+      71,
+      36,
+      37,
+      39,
+      95,
+      41,
+      67,
+      1,
+      21,
+      43,
+      64,
+      18,
+      5,
+      47,
+      93,
+      99,
+      53,
+      16,
+      15,
+      2,
+      1,
+      50,
+      83,
+      56
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -252725,7 +254855,9 @@
             "delay_std": "-0.0072"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -252947,16 +255079,25 @@
           "expected_count": 0.369198244573704,
           "lower_bound_95": 0.2941314807958234,
           "expected_value_k": 9.550626212796693,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.3586677875783764,
           "lower_bound_95": 0.28467931419916936,
           "expected_value_k": 8.508110970259267,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -254503,7 +256644,39 @@
       0.2351637748465306,
       0.23829218616969763,
       0.2309127123083496
-    ]
+    ],
+    "actual_results": [
+      91,
+      33,
+      30,
+      92,
+      92,
+      60,
+      69,
+      70,
+      63,
+      17,
+      59,
+      99,
+      74,
+      30,
+      17,
+      32,
+      62,
+      13,
+      85,
+      80,
+      81,
+      77,
+      82,
+      23,
+      15,
+      51,
+      65
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -254615,7 +256788,9 @@
             "freq_180d": "+0.0028"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -254837,16 +257012,25 @@
           "expected_count": 0.3663657358017076,
           "lower_bound_95": 0.29158748458304096,
           "expected_value_k": 9.270207844369054,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.35591606903832385,
           "lower_bound_95": 0.28221196390323255,
           "expected_value_k": 8.235690834794063,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -256393,7 +258577,39 @@
       0.23361233242159676,
       0.24995299375720856,
       0.21771674495081367
-    ]
+    ],
+    "actual_results": [
+      12,
+      49,
+      77,
+      4,
+      29,
+      14,
+      90,
+      18,
+      55,
+      84,
+      41,
+      31,
+      94,
+      17,
+      40,
+      52,
+      86,
+      43,
+      93,
+      91,
+      62,
+      16,
+      41,
+      10,
+      26,
+      85,
+      61
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -256699,16 +258915,25 @@
           "expected_count": 0.3634331795584739,
           "lower_bound_95": 0.2889548090299721,
           "expected_value_k": 8.979884776288912,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         },
         {
           "number": 52,
           "expected_count": 0.3609792941985834,
           "lower_bound_95": 0.286752786926573,
           "expected_value_k": 8.736950125659753,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -258255,7 +260480,39 @@
       0.23512195121951218,
       0.24899598393574296,
       0.2204968944099379
-    ]
+    ],
+    "actual_results": [
+      69,
+      1,
+      93,
+      67,
+      83,
+      40,
+      78,
+      47,
+      84,
+      60,
+      68,
+      65,
+      97,
+      4,
+      0,
+      34,
+      62,
+      96,
+      20,
+      32,
+      46,
+      47,
+      14,
+      94,
+      7,
+      70,
+      73
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -258367,7 +260624,9 @@
             "delay_volatility": "-0.0725"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -258589,16 +260848,25 @@
           "expected_count": 0.36843873304287533,
           "lower_bound_95": 0.29344922237484455,
           "expected_value_k": 9.475434571244655,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 14,
           "expected_count": 0.3624480309450696,
           "lower_bound_95": 0.2880706721804184,
           "expected_value_k": 8.882355063561889,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -260145,7 +262413,39 @@
       0.23842794759825328,
       0.23932729624838295,
       0.20394736842105263
-    ]
+    ],
+    "actual_results": [
+      39,
+      61,
+      76,
+      91,
+      40,
+      65,
+      82,
+      44,
+      72,
+      38,
+      39,
+      70,
+      89,
+      60,
+      49,
+      37,
+      59,
+      37,
+      20,
+      52,
+      12,
+      4,
+      85,
+      95,
+      46,
+      59,
+      71
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {
@@ -260257,7 +262557,9 @@
             "delay_acceleration": "+0.0910"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 1,
+        "pnl": 99.0
       }
     ],
     "count_challenger": {
@@ -260479,16 +262781,25 @@
           "expected_count": 0.36561205128415736,
           "lower_bound_95": 0.2909107562597509,
           "expected_value_k": 9.195593077131576,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 52,
           "expected_count": 0.36325546886900684,
           "lower_bound_95": 0.28879530969502026,
           "expected_value_k": 8.962291418031676,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -262035,7 +264346,39 @@
       0.23494490897267947,
       0.23870507589798648,
       0.22135446950714063
-    ]
+    ],
+    "actual_results": [
+      4,
+      29,
+      70,
+      7,
+      68,
+      57,
+      55,
+      1,
+      59,
+      14,
+      6,
+      61,
+      41,
+      40,
+      42,
+      63,
+      32,
+      58,
+      60,
+      30,
+      74,
+      19,
+      88,
+      93,
+      77,
+      38,
+      57
+    ],
+    "ensemble_hits": 1,
+    "revenue_k": 99.0,
+    "pnl_k": 72.0
   },
   {
     "pipeline_metadata": {
@@ -264274,16 +266617,25 @@
           "expected_count": 0.3615384082521581,
           "lower_bound_95": 0.28725443919992755,
           "expected_value_k": 8.79230241696365,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 34,
           "expected_count": 0.3597809577808348,
           "lower_bound_95": 0.2856777571237443,
           "expected_value_k": 8.618314820302643,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 1
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 1,
+        "cost_k": 54.0,
+        "revenue_k": 99.0,
+        "pnl_k": 45.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -265830,7 +268182,39 @@
       0.24036918138041724,
       0.24036918138041724,
       0.22021660649819494
-    ]
+    ],
+    "actual_results": [
+      20,
+      88,
+      35,
+      19,
+      55,
+      87,
+      87,
+      42,
+      29,
+      97,
+      43,
+      19,
+      86,
+      53,
+      54,
+      64,
+      9,
+      53,
+      68,
+      97,
+      81,
+      43,
+      61,
+      8,
+      34,
+      92,
+      16
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -265942,7 +268326,9 @@
             "delay_volatility": "-0.0443"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       },
       {
         "number": 79,
@@ -265969,7 +268355,9 @@
             "delay_volatility": "-0.0616"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 1,
+        "pnl": 99.0
       }
     ],
     "count_challenger": {
@@ -266191,16 +268579,25 @@
           "expected_count": 0.3648145313069741,
           "lower_bound_95": 0.29019475479236534,
           "expected_value_k": 9.116638599390434,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 14,
           "expected_count": 0.3587646661560376,
           "lower_bound_95": 0.2847662010597688,
           "expected_value_k": 8.51770194944772,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -267747,7 +270144,39 @@
       0.23513305855151384,
       0.23617097220924216,
       0.23313925117144957
-    ]
+    ],
+    "actual_results": [
+      16,
+      98,
+      57,
+      94,
+      54,
+      12,
+      89,
+      58,
+      56,
+      12,
+      70,
+      16,
+      65,
+      66,
+      19,
+      75,
+      73,
+      88,
+      62,
+      36,
+      3,
+      30,
+      54,
+      99,
+      79,
+      92,
+      62
+    ],
+    "ensemble_hits": 1,
+    "revenue_k": 99.0,
+    "pnl_k": 45.0
   },
   {
     "pipeline_metadata": {
@@ -268053,16 +270482,25 @@
           "expected_count": 0.3618938759879808,
           "lower_bound_95": 0.28757339758248374,
           "expected_value_k": 8.827493722810097,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 14,
           "expected_count": 0.3560122043583315,
           "lower_bound_95": 0.28229814590847147,
           "expected_value_k": 8.245208231474813,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -269609,7 +272047,39 @@
       0.2392638036809816,
       0.2542372881355931,
       0.22062043059549585
-    ]
+    ],
+    "actual_results": [
+      49,
+      53,
+      40,
+      43,
+      43,
+      97,
+      4,
+      59,
+      49,
+      71,
+      39,
+      75,
+      27,
+      56,
+      42,
+      82,
+      31,
+      48,
+      1,
+      22,
+      38,
+      19,
+      97,
+      81,
+      4,
+      97,
+      5
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -269721,7 +272191,9 @@
             "cond_prob_tail_cam": "+0.0000"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 1,
+        "pnl": 99.0
       }
     ],
     "count_challenger": {
@@ -269943,16 +272415,25 @@
           "expected_count": 0.35911740672428955,
           "lower_bound_95": 0.28508257259526915,
           "expected_value_k": 8.552623265704668,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         },
         {
           "number": 14,
           "expected_count": 0.35328085959544625,
           "lower_bound_95": 0.2798501146998557,
           "expected_value_k": 7.9748050999491795,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 54.0,
+        "revenue_k": 0.0,
+        "pnl_k": -54.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -271499,7 +273980,39 @@
       0.23451604967027623,
       0.2405811034047318,
       0.23352593887367024
-    ]
+    ],
+    "actual_results": [
+      23,
+      31,
+      72,
+      72,
+      87,
+      71,
+      42,
+      96,
+      4,
+      92,
+      41,
+      31,
+      8,
+      36,
+      78,
+      93,
+      49,
+      49,
+      97,
+      18,
+      67,
+      80,
+      78,
+      9,
+      48,
+      90,
+      5
+    ],
+    "ensemble_hits": 1,
+    "revenue_k": 99.0,
+    "pnl_k": 72.0
   },
   {
     "pipeline_metadata": {
@@ -284992,7 +287505,9 @@
             "bayesian_posterior": "-0.0002"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 2,
+        "pnl": 198.0
       }
     ],
     "count_challenger": {
@@ -285214,9 +287729,17 @@
           "expected_count": 0.35805231539230103,
           "lower_bound_95": 0.284127351201114,
           "expected_value_k": 8.4471792238378,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 2
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 2,
+        "cost_k": 27.0,
+        "revenue_k": 198.0,
+        "pnl_k": 171.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -286773,8 +289296,45 @@
         6,
         12
       ],
-      "cost_k": 162.0
-    }
+      "cost_k": 162.0,
+      "evaluation": {
+        "any_hit": true,
+        "count_hits": 4,
+        "pnl_k": 234.0
+      }
+    },
+    "actual_results": [
+      41,
+      82,
+      19,
+      23,
+      4,
+      60,
+      85,
+      45,
+      75,
+      71,
+      24,
+      57,
+      32,
+      4,
+      31,
+      90,
+      92,
+      22,
+      20,
+      97,
+      73,
+      55,
+      14,
+      42,
+      14,
+      7,
+      27
+    ],
+    "ensemble_hits": 2,
+    "revenue_k": 198.0,
+    "pnl_k": 171.0
   },
   {
     "pipeline_metadata": {
@@ -288991,9 +291551,17 @@
           "expected_count": 0.36780484965395616,
           "lower_bound_95": 0.29287987490984024,
           "expected_value_k": 9.412680115741658,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 27.0,
+        "revenue_k": 0.0,
+        "pnl_k": -27.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -290550,8 +293118,45 @@
         93,
         92
       ],
-      "cost_k": 162.0
-    }
+      "cost_k": 162.0,
+      "evaluation": {
+        "any_hit": true,
+        "count_hits": 1,
+        "pnl_k": -63.0
+      }
+    },
+    "actual_results": [
+      37,
+      87,
+      15,
+      72,
+      0,
+      97,
+      54,
+      40,
+      94,
+      8,
+      69,
+      62,
+      6,
+      1,
+      3,
+      84,
+      89,
+      29,
+      16,
+      71,
+      48,
+      40,
+      71,
+      67,
+      64,
+      92,
+      33
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": 0.0
   },
   {
     "pipeline_metadata": {
@@ -290663,7 +293268,9 @@
             "delay_std": "-0.0083"
           }
         },
-        "original_decision": "BET"
+        "original_decision": "BET",
+        "actual_hits": 0,
+        "pnl": 0.0
       }
     ],
     "count_challenger": {
@@ -290885,9 +293492,17 @@
           "expected_count": 0.3649830310826611,
           "lower_bound_95": 0.2903460239439748,
           "expected_value_k": 9.133320077183448,
-          "decision": "PAPER_TRADE"
+          "decision": "PAPER_TRADE",
+          "actual_hits": 0
         }
-      ]
+      ],
+      "evaluation": {
+        "actual_hits": 0,
+        "cost_k": 27.0,
+        "revenue_k": 0.0,
+        "pnl_k": -27.0,
+        "paper_trade": true
+      }
     },
     "edge_gate": {
       "pass": false,
@@ -292444,8 +295059,45 @@
         12,
         99
       ],
-      "cost_k": 162.0
-    }
+      "cost_k": 162.0,
+      "evaluation": {
+        "any_hit": false,
+        "count_hits": 0,
+        "pnl_k": -162.0
+      }
+    },
+    "actual_results": [
+      3,
+      0,
+      88,
+      39,
+      10,
+      94,
+      74,
+      41,
+      41,
+      73,
+      9,
+      39,
+      15,
+      22,
+      39,
+      40,
+      94,
+      48,
+      64,
+      97,
+      19,
+      17,
+      54,
+      64,
+      66,
+      18,
+      25
+    ],
+    "ensemble_hits": 0,
+    "revenue_k": 0.0,
+    "pnl_k": -27.0
   },
   {
     "pipeline_metadata": {

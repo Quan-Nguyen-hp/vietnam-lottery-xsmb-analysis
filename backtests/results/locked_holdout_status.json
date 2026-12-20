@@ -16,6 +16,6 @@
     7
   ],
   "holdout_log_entries": 151,
-  "completed_holdout_log_entries": 86,
+  "completed_holdout_log_entries": 150,
   "policy_mode": "paper_trade"
 }

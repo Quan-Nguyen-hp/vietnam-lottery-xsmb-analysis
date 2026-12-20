@@ -8,6 +8,10 @@ on:
     # Chạy lúc 19:05 tối giờ VN (12:05 UTC) — CẬP NHẬT KẾT QUẢ + DỰ ĐOÁN NGÀY MAI
     - cron: '5 12 * * *'
 
+concurrency:
+  group: daily-predict-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   predict-and-update:
     runs-on: ubuntu-latest
@@ -30,6 +34,8 @@ jobs:
         run: uv sync --frozen --no-dev --no-install-project
 
       - name: Run auto_runner (predict or update based on time)
+        id: runner
+        continue-on-error: true
         run: uv run auto_runner.py
 
       - name: Update locked holdout status
@@ -37,16 +43,16 @@ jobs:
 
       - name: Commit changes
         run: |
-          if git diff --quiet && git diff --staged --quiet; then
-            echo "Không có thay đổi để commit"
-            exit 0
-          fi
-
           git config --global user.email "action@github.com"
           git config --global user.name "GitHub Action"
           git add predictions/prediction_log.json
           git add predictions/adaptive_weights.json
           git add backtests/results/locked_holdout_status.json
           git add backtests/results/locked_holdout_status.md
+          git diff --cached --quiet && exit 0
           git commit -m "auto: predict/update $(date +'%Y-%m-%d %H:%M UTC')"
           git push origin main
+
+      - name: Report unresolved draws after saving successful updates
+        if: steps.runner.outcome == 'failure'
+        run: exit 1

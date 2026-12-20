@@ -34,10 +34,7 @@ OPTIMIZE_EVERY = 7
 def load_log() -> list:
     if PRED_LOG.exists():
         with open(PRED_LOG, "r", encoding="utf-8") as f:
-            try:
-                return json.load(f)
-            except Exception:
-                return []
+            return json.load(f)
     return []
 
 
@@ -96,21 +93,113 @@ def fetch_results_for_date(target_date: date) -> list[int] | None:
         df = pd.read_csv(DATA_CSV)
         df["date"] = pd.to_datetime(df["date"])
         row = df[df["date"].dt.date == target_date]
-        if row.empty:
+        if len(row) != 1:
             return None
         prize_cols = [c for c in df.columns if c != "date"]
-        vals = row.iloc[0][prize_cols].values.astype(int).tolist()
-        two_digits = [v % 100 for v in vals]
-        return two_digits
+        vals = row[prize_cols].to_numpy()[0].tolist()
+        return list(map(int, vals)) if valid_draw(vals) else None
     except Exception as e:
         print(f"⚠️  Không thể fetch: {e}")
         return None
 
 
+def settle_entry(entry: dict, actual: list[int]) -> None:
+    """Chấm đúng danh sách đã lưu, kể cả khi cùng một số về nhiều nháy."""
+    # Đọc danh mục cược tương thích v1.0 và v1.2
+    is_v12 = "pipeline_metadata" in entry
+    if is_v12:
+        picks = [b["number"] for b in entry.get("bets", [])]
+        top_k = len(entry.get("bets", []))
+    else:
+        picks = entry.get("ensemble_picks", [])
+        top_k = entry.get("top_k", 10)
+
+    # Tính hits và PnL
+    actual_counts = {}
+    for v in actual:
+        actual_counts[v] = actual_counts.get(v, 0) + 1
+
+    ensemble_hits = sum(actual_counts.get(n, 0) for n in picks)
+    revenue = ensemble_hits * PAYOUT_PER_HIT
+    cost = top_k * COST_PER_BET
+    pnl = revenue - cost
+
+    # Cập nhật kết quả vào bản ghi log
+    entry["actual_results"] = actual
+    entry["ensemble_hits"] = ensemble_hits
+    entry["revenue_k"] = revenue
+    entry["pnl_k"] = pnl
+
+    # Chấm shadow count challenger độc lập; đây là PnL giả lập, không phải tiền thật.
+    evaluate_draw_coverage(entry, actual_counts)
+    evaluate_count_challenger(entry, actual_counts)
+
+    # Nếu là v1.2, ghi nhận kết quả và PnL trực tiếp vào danh sách bets để Dashboard hiển thị
+    if is_v12:
+        for b in entry.get("bets", []):
+            b_num = b["number"]
+            b["actual_hits"] = actual_counts.get(b_num, 0)
+            b["pnl"] = b["actual_hits"] * PAYOUT_PER_HIT - (COST_PER_BET if b["decision"] == "BET" else 0)
+
+
+def valid_draw(values) -> bool:
+    return (values is not None and len(values) == 27
+            and all(isinstance(v, (int, float)) and 0 <= v <= 99 and int(v) == v for v in values))
+
+
+def catch_up(now: datetime) -> list[str]:
+    """Settle every due forecast once, including missed runs from previous days."""
+    local = now.astimezone(TZ)
+    cutoff = local.date() if local.time() >= dtime(18, 35) else local.date() - timedelta(days=1)
+    entries = load_log()
+    results = {}
+    if DATA_CSV.exists():
+        frame = pd.read_csv(DATA_CSV)
+        frame = frame.drop_duplicates(subset="date", keep=False)
+        for row in frame.itertuples(index=False, name=None):
+            if valid_draw(row[1:]):
+                results[row[0]] = list(map(int, row[1:]))
+
+    missing = []
+    updated = 0
+    for entry in entries:
+        day = entry.get("pipeline_metadata", {}).get("date") or entry.get("date")
+        if not day or date.fromisoformat(day) > cutoff:
+            continue
+        actual = entry.get("actual_results")
+        if actual is not None:
+            if not entry.get("draw_coverage") or entry["draw_coverage"].get("evaluation") is not None:
+                continue
+            if not valid_draw(actual):
+                missing.append(day)
+                continue
+            evaluate_draw_coverage(entry, {n: actual.count(n) for n in set(actual)})
+        else:
+            actual = results.get(day) or fetch_results_for_date(date.fromisoformat(day))
+            if not valid_draw(actual):
+                missing.append(day)
+                continue
+            settle_entry(entry, actual)
+        updated += 1
+        print(f"Đã chấm {day}")
+    if updated:
+        save_log(entries)
+    print(f"Đến {cutoff} · đã chấm {updated} kỳ · còn thiếu {len(missing)} kỳ")
+    return missing
+
+
 def main():
     parser = argparse.ArgumentParser(description="Cập nhật kết quả XSMB XPIS v1.2 APPROVED")
-    parser.add_argument("--date", type=str, default=None, help="Ngày cần cập nhật (YYYY-MM-DD)")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--catch-up", action="store_true", help="Chấm bù mọi kỳ đã đến hạn")
+    mode.add_argument("--date", type=str, default=None, help="Ngày cần cập nhật (YYYY-MM-DD)")
     args = parser.parse_args()
+
+    if args.catch_up:
+        missing = catch_up(datetime.now(TZ))
+        if missing:
+            raise SystemExit("Chưa đủ kết quả cho " + ", ".join(missing))
+        return
 
     if args.date:
         target_date = date.fromisoformat(args.date)
@@ -145,42 +234,12 @@ def main():
             print(f"❌ Không thể lấy kết quả ngày {target_date}.")
             return
 
-        # Đọc danh mục cược tương thích v1.0 và v1.2
-        is_v12 = "pipeline_metadata" in entry
-        if is_v12:
-            picks = [b["number"] for b in entry.get("bets", [])]
-            top_k = len(entry.get("bets", []))
-        else:
-            picks = entry.get("ensemble_picks", [])
-            top_k = entry.get("top_k", 10)
-
-        # Tính hits và PnL
-        actual_counts = {}
-        for v in actual:
-            actual_counts[v] = actual_counts.get(v, 0) + 1
-            
-        ensemble_hits = sum(actual_counts.get(n, 0) for n in picks)
-        revenue = ensemble_hits * PAYOUT_PER_HIT
-        cost = top_k * COST_PER_BET
-        pnl = revenue - cost
-
-        # Cập nhật kết quả vào bản ghi log
-        entry["actual_results"] = actual
-        entry["ensemble_hits"] = ensemble_hits
-        entry["revenue_k"] = revenue
-        entry["pnl_k"] = pnl
-
-        # Chấm shadow count challenger độc lập; đây là PnL giả lập, không phải tiền thật.
-        evaluate_draw_coverage(entry, actual_counts)
-        evaluate_count_challenger(entry, actual_counts)
-        
-        # Nếu là v1.2, ghi nhận kết quả và PnL trực tiếp vào danh sách bets để Dashboard hiển thị
-        if is_v12:
-            for b in entry.get("bets", []):
-                b_num = b["number"]
-                b["actual_hits"] = actual_counts.get(b_num, 0)
-                b["pnl"] = b["actual_hits"] * PAYOUT_PER_HIT - (COST_PER_BET if b["decision"] == "BET" else 0)
-
+        settle_entry(entry, actual)
+        picks = [b["number"] for b in entry.get("bets", [])] if "pipeline_metadata" in entry else entry.get("ensemble_picks", [])
+        ensemble_hits = entry["ensemble_hits"]
+        revenue = entry["revenue_k"]
+        pnl = entry["pnl_k"]
+        cost = revenue - pnl
         log[entry_idx] = entry
         save_log(log)
 

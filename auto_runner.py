@@ -1,7 +1,7 @@
 """
 auto_runner.py — Script chạy tự động cả 2 việc:
-  - Nếu 01:00–18:34 UTC (8:00–01:34 VN): dự đoán HÔM NAY
-  - Nếu sau 12:05 UTC (19:05 VN)        : cập nhật kết quả + dự đoán NGÀY MAI
+  - Chấm bù mọi dự báo đến hạn theo giờ Việt Nam.
+  - Trước 18:35 dự đoán hôm nay, từ 18:35 dự đoán ngày mai.
 
 Được gọi bởi GitHub Actions lúc 01:00 UTC và 12:05 UTC mỗi ngày.
 Hoặc bởi Windows Task Scheduler lúc 8:00 và 19:05 VN.
@@ -54,21 +54,9 @@ def already_predicted(target_date: date) -> bool:
             return True
     return False
 
-def already_updated(target_date: date) -> bool:
-    if not PRED_LOG.exists():
-        return False
-    with open(PRED_LOG, encoding="utf-8") as f:
-        log_data = json.load(f)
-    for e in log_data:
-        d_val = e["pipeline_metadata"]["date"] if "pipeline_metadata" in e else e.get("date")
-        if d_val == str(target_date) and e.get("actual_results") is not None:
-            return True
-    return False
-
 def main():
     now  = datetime.now(TZ)
     today = now.date()
-    yesterday = today - timedelta(days=1)
     tomorrow  = today + timedelta(days=1)
 
     log("=" * 55)
@@ -76,27 +64,21 @@ def main():
 
     after_lottery = now.time() >= dtime(18, 35)
 
+    # Lịch tối có thể khởi chạy sau nửa đêm. Quét cả hai phiên trước khi dự báo.
+    settled = run_script("daily_update.py", ["--catch-up"])
+    if not settled:
+        log("::warning::Còn kết quả chưa chấm, sẽ thử lại ở phiên kế tiếp.")
+
     if after_lottery:
         # ── Sau 18:35: cập nhật kết quả hôm nay + dự đoán ngày mai ──────
         log(f"📋 Giai đoạn: SAU XỔ SỐ ({now.strftime('%H:%M')})")
 
-        # 1. Cập nhật kết quả hôm nay (nếu chưa)
-        if not already_updated(today):
-            log(f"🔄 Cập nhật kết quả ngày {today}…")
-            ok = run_script("daily_update.py", ["--date", str(today)])
-            if ok:
-                log(f"✅ Đã cập nhật kết quả {today}")
-            else:
-                log(f"⚠️  Không thể cập nhật {today}")
-        else:
-            log(f"✅ Kết quả {today} đã được cập nhật rồi")
-
-        # 2. Cập nhật báo cáo prospective cho shadow challenger.
+        # Cập nhật báo cáo prospective cho shadow challenger.
         run_script("backtests/evaluate_count_challenger.py")
-        # 3. Cập nhật trạng thái holdout; script chỉ đọc, không đổi policy.
+        # Cập nhật trạng thái holdout; script chỉ đọc, không đổi policy.
         run_script("backtests/holdout_status.py")
 
-        # 4. Dự đoán ngày mai (nếu chưa)
+        # Dự đoán ngày mai (nếu chưa)
         if not already_predicted(tomorrow):
             log(f"🔮 Dự đoán ngày mai {tomorrow}…")
             ok = run_script("daily_predict.py", ["--date", str(tomorrow), "--no-fetch"])
@@ -126,6 +108,8 @@ def main():
 
     log("🏁 Auto runner hoàn thành")
     log("=" * 55)
+    if not settled:
+        raise SystemExit(1)
 
 if __name__ == "__main__":
     main()
